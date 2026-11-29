@@ -22,7 +22,7 @@ return [
 		],
 	],
 	'swMeta' => [
-		'locale'      => 'en_AU',
+		'locale'      => 'en-AU',
 		'viewport'    => 'width=device-width, initial-scale=1, shrink-to-fit=no',
 		'title'       => 'Steppe West',
 		'author'      => 'Pedro Plowman for Steppe West',
