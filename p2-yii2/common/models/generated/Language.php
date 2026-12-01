@@ -8,6 +8,7 @@ use Yii;
  * This is the model class for table "{{%language}}".
  *
  * @property int $id
+ * @property string $iso639_3
  * @property string $code
  * @property string|null $legacy_code
  * @property int|null $menu_position
@@ -30,8 +31,6 @@ use Yii;
  */
 class Language extends \yii\db\ActiveRecord
 {
-
-
 	/**
 	 * {@inheritdoc}
 	 */
@@ -48,8 +47,9 @@ class Language extends \yii\db\ActiveRecord
 		return [
 			[['legacy_code', 'menu_position', 'flag_icon', 'created_at', 'updated_at'], 'default', 'value' => null],
 			[['is_active'], 'default', 'value' => 1],
-			[['code', 'name_en', 'native_name', 'ui_label', 'locale', 'html_lang'], 'required'],
+			[['iso639_3', 'code', 'name_en', 'native_name', 'ui_label', 'locale', 'html_lang'], 'required'],
 			[['menu_position', 'is_active', 'created_at', 'updated_at'], 'integer'],
+			[['iso639_3'], 'string', 'max' => 3],
 			[['code', 'legacy_code', 'flag_icon'], 'string', 'max' => 8],
 			[['name_en', 'native_name'], 'string', 'max' => 64],
 			[['ui_label', 'locale', 'html_lang'], 'string', 'max' => 16],
@@ -64,19 +64,20 @@ class Language extends \yii\db\ActiveRecord
 	public function attributeLabels()
 	{
 		return [
-			'id' => 'ID',
-			'code' => 'Code',
-			'legacy_code' => 'Legacy Code',
-			'menu_position' => 'Menu Position',
-			'is_active' => 'Is Active',
-			'name_en' => 'Name En',
-			'native_name' => 'Native Name',
-			'flag_icon' => 'Flag Icon',
-			'ui_label' => 'Ui Label',
-			'locale' => 'Locale',
-			'html_lang' => 'Html Lang',
-			'created_at' => 'Created At',
-			'updated_at' => 'Updated At',
+			'id' => Yii::t('app', 'ID'),
+			'iso639_3' => Yii::t('app', 'Iso639 3'),
+			'code' => Yii::t('app', 'Code'),
+			'legacy_code' => Yii::t('app', 'Legacy Code'),
+			'menu_position' => Yii::t('app', 'Menu Position'),
+			'is_active' => Yii::t('app', 'Is Active'),
+			'name_en' => Yii::t('app', 'Name En'),
+			'native_name' => Yii::t('app', 'Native Name'),
+			'flag_icon' => Yii::t('app', 'Flag Icon'),
+			'ui_label' => Yii::t('app', 'Ui Label'),
+			'locale' => Yii::t('app', 'Locale'),
+			'html_lang' => Yii::t('app', 'Html Lang'),
+			'created_at' => Yii::t('app', 'Created At'),
+			'updated_at' => Yii::t('app', 'Updated At'),
 		];
 	}
 

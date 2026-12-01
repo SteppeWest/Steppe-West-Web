@@ -8,6 +8,7 @@ use Yii;
  * This is the model class for table "{{%language}}".
  *
  * @property int $id
+ * @property string $iso639_3
  * @property string $code
  * @property string|null $legacy_code
  * @property int|null $menu_position
