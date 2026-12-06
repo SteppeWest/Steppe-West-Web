@@ -100,6 +100,13 @@ return [
 					'class' => \yii\i18n\PhpMessageSource::class,
 					'basePath' => '@vendor/p2made/p2y2-iso-tables/i18n',
 					'sourceLanguage' => 'en',
+					'fileMap' => ['p2m/iso' => 'iso.php'],
+				],
+				'p2m/cts' => [
+					'class' => \yii\i18n\PhpMessageSource::class,
+					'basePath' => '@vendor/p2made/p2y2-contacts/i18n',
+					'sourceLanguage' => 'en',
+					'fileMap' => ['p2m/cts' => 'cts.php'],
 				],
 			],
 		],

@@ -11,6 +11,13 @@ return [
 	'name' => 'Steppe West HQ',
 	'basePath' => dirname(__DIR__),
 	'controllerNamespace' => 'backend\controllers',
+	'controllerMap' => [
+		'contacts' => [
+			'class' => \p2m\contacts\controllers\ContactsController::class,
+			'viewPath' => '@backend/views/contacts',
+			'permission' => 'manageContacts',
+		],
+	],
 	'on beforeRequest' => function () {
 		$session = Yii::$app->session;
 
