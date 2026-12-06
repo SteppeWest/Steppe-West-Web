@@ -37,35 +37,19 @@ $unassignedItems = Yii::$container->get(AuthHelper::class)->getUnassignedItems($
 <?= $form->field($model, 'rule')->dropDownList(
 	ArrayHelper::map(Yii::$app->getAuthManager()->getRules(), 'name', 'name'),
 	[
-		'prompt' => 'Select rule...',
+		'prompt' => Yii::t('usuario', 'Select rule...'),
 	]
 ) ?>
 
-<?= $form->field($model, 'children')->listBox(
+<?= $form->field($model, 'children')->checkboxList(
 	$unassignedItems,
 	[
 		'id' => 'children',
-		'multiple' => true,
-		'class' => 'form-select',
-		'size' => min(15, max(5, count($unassignedItems))),
+		'itemOptions' => ['class' => 'form-check-input me-2'],
+		'separator' => '<br>',
 	]
-) ?>
+)->hint(Html::encode(Yii::t('sw', 'Checked items are granted to this role after Save. A role inherits the permissions of its checked child roles. Do not select a higher role as a child of a lower role.'))) ?>
 
 <?= Html::submitButton(Yii::t('usuario', 'Save'), ['class' => 'btn btn-success btn-block']) ?>
 
 <?php ActiveForm::end() ?>
-
-
-
-
-use yii\helpers\ArrayHelper;
-use Yii;
-
-// ...
-
-echo $form->field($model, 'rule')->dropDownList(
-	ArrayHelper::map(Yii::$app->getAuthManager()->getRules(), 'name', 'name'),
-	[
-		'prompt' => 'Select rule...',
-	]
-);

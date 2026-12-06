@@ -62,6 +62,7 @@ $addonsOpen  = in_array($controller, ['charts', 'tables'], true);
 				<div class="sb-sidenav-menu-heading"><?= Yii::t('sw', 'Core') ?></div>
 
 				<?= $mkLink(Yii::t('sw', 'Dashboard'), ['/site/index'], 'speedometer2', $controller === 'site' && $action === 'index') ?>
+				<?= $mkLink(Yii::t('p2m/cts', 'Contacts'), ['/contacts/index'], 'person-lines-fill', $controller === 'contacts') ?>
 
 				<!-- Users -->
 				<div class="sb-sidenav-menu-heading"><?= Yii::t('sw', 'Users') ?></div>

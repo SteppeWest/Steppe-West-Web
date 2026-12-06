@@ -13,9 +13,8 @@ return [
 	'controllerNamespace' => 'backend\controllers',
 	'controllerMap' => [
 		'contacts' => [
-			'class' => \p2m\contacts\controllers\ContactsController::class,
+			'class' => \backend\controllers\ContactsController::class,
 			'viewPath' => '@backend/views/contacts',
-			'permission' => 'manageContacts',
 		],
 	],
 	'on beforeRequest' => function () {
@@ -36,6 +35,7 @@ return [
 			'class' => Da\User\Module::class,
 			'viewPath' => '@backend/views',
 			'administrators' => ['chinggis'],  // your super username
+			'administratorPermissionName' => 'user-management',
 			'enableRegistration' => false,     // backend: no public register
 			'enableAutoLogin' => true,
 			'classMap' => [

@@ -1,0 +1,2090 @@
+{
+  "cts_language": [
+    {
+      "id": 1,
+      "code": "aze",
+      "name": "Azerbaijani",
+      "kind": "language",
+      "iso639_3": "aze"
+    },
+    {
+      "id": 2,
+      "code": "bak",
+      "name": "Bashkir",
+      "kind": "language",
+      "iso639_3": "bak"
+    },
+    {
+      "id": 3,
+      "code": "bal",
+      "name": "Baluchi",
+      "kind": "language",
+      "iso639_3": "bal"
+    },
+    {
+      "id": 4,
+      "code": "bua",
+      "name": "Buriat",
+      "kind": "language",
+      "iso639_3": "bua"
+    },
+    {
+      "id": 5,
+      "code": "bul",
+      "name": "Bulgarian",
+      "kind": "language",
+      "iso639_3": "bul"
+    },
+    {
+      "id": 6,
+      "code": "ces",
+      "name": "Czech",
+      "kind": "language",
+      "iso639_3": "ces"
+    },
+    {
+      "id": 7,
+      "code": "che",
+      "name": "Chechen",
+      "kind": "language",
+      "iso639_3": "che"
+    },
+    {
+      "id": 8,
+      "code": "crh",
+      "name": "Crimean Tatar",
+      "kind": "language",
+      "iso639_3": "crh"
+    },
+    {
+      "id": 9,
+      "code": "deu",
+      "name": "German",
+      "kind": "language",
+      "iso639_3": "deu"
+    },
+    {
+      "id": 10,
+      "code": "eng",
+      "name": "English",
+      "kind": "language",
+      "iso639_3": "eng"
+    },
+    {
+      "id": 11,
+      "code": "fas",
+      "name": "Persian",
+      "kind": "language",
+      "iso639_3": "fas"
+    },
+    {
+      "id": 12,
+      "code": "heb",
+      "name": "Hebrew",
+      "kind": "language",
+      "iso639_3": "heb"
+    },
+    {
+      "id": 13,
+      "code": "hun",
+      "name": "Hungarian",
+      "kind": "language",
+      "iso639_3": "hun"
+    },
+    {
+      "id": 14,
+      "code": "ind",
+      "name": "Indonesian",
+      "kind": "language",
+      "iso639_3": "ind"
+    },
+    {
+      "id": 15,
+      "code": "jpn",
+      "name": "Japanese",
+      "kind": "language",
+      "iso639_3": "jpn"
+    },
+    {
+      "id": 16,
+      "code": "kat",
+      "name": "Georgian",
+      "kind": "language",
+      "iso639_3": "kat"
+    },
+    {
+      "id": 17,
+      "code": "kaz",
+      "name": "Kazakh",
+      "kind": "language",
+      "iso639_3": "kaz"
+    },
+    {
+      "id": 18,
+      "code": "kir",
+      "name": "Kirghiz",
+      "kind": "language",
+      "iso639_3": "kir"
+    },
+    {
+      "id": 19,
+      "code": "lav",
+      "name": "Latvian",
+      "kind": "language",
+      "iso639_3": "lav"
+    },
+    {
+      "id": 20,
+      "code": "mon",
+      "name": "Mongolian",
+      "kind": "language",
+      "iso639_3": "mon"
+    },
+    {
+      "id": 21,
+      "code": "nld",
+      "name": "Dutch",
+      "kind": "language",
+      "iso639_3": "nld"
+    },
+    {
+      "id": 22,
+      "code": "pol",
+      "name": "Polish",
+      "kind": "language",
+      "iso639_3": "pol"
+    },
+    {
+      "id": 23,
+      "code": "por",
+      "name": "Portuguese",
+      "kind": "language",
+      "iso639_3": "por"
+    },
+    {
+      "id": 24,
+      "code": "pus",
+      "name": "Pashto",
+      "kind": "language",
+      "iso639_3": "pus"
+    },
+    {
+      "id": 25,
+      "code": "rus",
+      "name": "Russian",
+      "kind": "language",
+      "iso639_3": "rus"
+    },
+    {
+      "id": 26,
+      "code": "sah",
+      "name": "Yakut",
+      "kind": "language",
+      "iso639_3": "sah"
+    },
+    {
+      "id": 27,
+      "code": "spa",
+      "name": "Castilian",
+      "kind": "language",
+      "iso639_3": "spa"
+    },
+    {
+      "id": 28,
+      "code": "tat",
+      "name": "Tatar",
+      "kind": "language",
+      "iso639_3": "tat"
+    },
+    {
+      "id": 29,
+      "code": "tgk",
+      "name": "Tajik",
+      "kind": "language",
+      "iso639_3": "tgk"
+    },
+    {
+      "id": 30,
+      "code": "tuk",
+      "name": "Turkmen",
+      "kind": "language",
+      "iso639_3": "tuk"
+    },
+    {
+      "id": 31,
+      "code": "tur",
+      "name": "Turkish",
+      "kind": "language",
+      "iso639_3": "tur"
+    },
+    {
+      "id": 32,
+      "code": "tyv",
+      "name": "Tuvinian",
+      "kind": "language",
+      "iso639_3": "tyv"
+    },
+    {
+      "id": 33,
+      "code": "uig",
+      "name": "Uighur",
+      "kind": "language",
+      "iso639_3": "uig"
+    },
+    {
+      "id": 34,
+      "code": "ukr",
+      "name": "Ukrainian",
+      "kind": "language",
+      "iso639_3": "ukr"
+    },
+    {
+      "id": 35,
+      "code": "uzb",
+      "name": "Uzbek",
+      "kind": "language",
+      "iso639_3": "uzb"
+    },
+    {
+      "id": 36,
+      "code": "xal",
+      "name": "Kalmyk",
+      "kind": "language",
+      "iso639_3": "xal"
+    },
+    {
+      "id": 37,
+      "code": "zho",
+      "name": "Chinese",
+      "kind": "language",
+      "iso639_3": "zho"
+    },
+    {
+      "id": 38,
+      "code": "turkic",
+      "name": "Turkic",
+      "kind": "family",
+      "iso639_3": null
+    },
+    {
+      "id": 39,
+      "code": "unclear",
+      "name": "Unclear",
+      "kind": "unresolved",
+      "iso639_3": null
+    }
+  ],
+  "cts_place": [
+    {
+      "id": 1,
+      "name": "Afghanistan",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "AF"
+    },
+    {
+      "id": 2,
+      "name": "Australia",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "AU"
+    },
+    {
+      "id": 3,
+      "name": "Azerbaijan",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "AZ"
+    },
+    {
+      "id": 4,
+      "name": "Belgium",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "BE"
+    },
+    {
+      "id": 5,
+      "name": "Canada",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "CA"
+    },
+    {
+      "id": 6,
+      "name": "China",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "CN"
+    },
+    {
+      "id": 7,
+      "name": "Denmark",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "DK"
+    },
+    {
+      "id": 8,
+      "name": "Estonia",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "EE"
+    },
+    {
+      "id": 9,
+      "name": "France",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "FR"
+    },
+    {
+      "id": 10,
+      "name": "Germany",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "DE"
+    },
+    {
+      "id": 11,
+      "name": "Hong Kong",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "HK"
+    },
+    {
+      "id": 12,
+      "name": "Hungary",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "HU"
+    },
+    {
+      "id": 13,
+      "name": "Italy",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "IT"
+    },
+    {
+      "id": 14,
+      "name": "Kazakhstan",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "KZ"
+    },
+    {
+      "id": 15,
+      "name": "Kyrgyzstan",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "KG"
+    },
+    {
+      "id": 16,
+      "name": "Mongolia",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "MN"
+    },
+    {
+      "id": 17,
+      "name": "Netherlands",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "NL"
+    },
+    {
+      "id": 18,
+      "name": "Norway",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "NO"
+    },
+    {
+      "id": 19,
+      "name": "Pakistan",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "PK"
+    },
+    {
+      "id": 20,
+      "name": "Poland",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "PL"
+    },
+    {
+      "id": 21,
+      "name": "Russia",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "RU"
+    },
+    {
+      "id": 22,
+      "name": "South Korea",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "KR"
+    },
+    {
+      "id": 23,
+      "name": "Switzerland",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "CH"
+    },
+    {
+      "id": 24,
+      "name": "Tajikistan",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "TJ"
+    },
+    {
+      "id": 25,
+      "name": "Türkiye",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "TR"
+    },
+    {
+      "id": 26,
+      "name": "Turkmenistan",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "TM"
+    },
+    {
+      "id": 27,
+      "name": "UAE",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "AE"
+    },
+    {
+      "id": 28,
+      "name": "UK",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "GB"
+    },
+    {
+      "id": 29,
+      "name": "Ukraine",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "UA"
+    },
+    {
+      "id": 30,
+      "name": "USA",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "US"
+    },
+    {
+      "id": 31,
+      "name": "Uzbekistan",
+      "kind": "country",
+      "parent_id": null,
+      "country_code": "UZ"
+    },
+    {
+      "id": 32,
+      "name": "New South Wales",
+      "kind": "region",
+      "parent_id": 2,
+      "country_code": "AU"
+    },
+    {
+      "id": 33,
+      "name": "Queensland",
+      "kind": "region",
+      "parent_id": 2,
+      "country_code": "AU"
+    },
+    {
+      "id": 34,
+      "name": "Inner Mongolia",
+      "kind": "region",
+      "parent_id": 6,
+      "country_code": "CN"
+    },
+    {
+      "id": 35,
+      "name": "Xinjiang",
+      "kind": "region",
+      "parent_id": 6,
+      "country_code": "CN"
+    },
+    {
+      "id": 36,
+      "name": "Batken Region",
+      "kind": "region",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 37,
+      "name": "Issyk-Kul",
+      "kind": "region",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 38,
+      "name": "Töv Province",
+      "kind": "region",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 39,
+      "name": "Altai Republic",
+      "kind": "region",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 40,
+      "name": "Bashkortostan",
+      "kind": "region",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 41,
+      "name": "Buryatia",
+      "kind": "region",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 42,
+      "name": "Chechen Republic",
+      "kind": "region",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 43,
+      "name": "Irkutsk Oblast",
+      "kind": "region",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 44,
+      "name": "Kabardino-Balkaria",
+      "kind": "region",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 45,
+      "name": "Kalmykia",
+      "kind": "region",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 46,
+      "name": "Kamchatskaya Oblast'",
+      "kind": "region",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 47,
+      "name": "Republic of Adygea",
+      "kind": "region",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 48,
+      "name": "Tatarstan",
+      "kind": "region",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 49,
+      "name": "Tuva",
+      "kind": "region",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 50,
+      "name": "Yamalo-Nenets Autonomous Okrug",
+      "kind": "region",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 51,
+      "name": "Gorno-Badakhshan Autonomous Region",
+      "kind": "region",
+      "parent_id": 24,
+      "country_code": "TJ"
+    },
+    {
+      "id": 52,
+      "name": "Sughd",
+      "kind": "region",
+      "parent_id": 24,
+      "country_code": "TJ"
+    },
+    {
+      "id": 53,
+      "name": "Kocaeli",
+      "kind": "region",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 54,
+      "name": "Dubai",
+      "kind": "region",
+      "parent_id": 27,
+      "country_code": "AE"
+    },
+    {
+      "id": 55,
+      "name": "Crimea",
+      "kind": "region",
+      "parent_id": 29,
+      "country_code": "UA"
+    },
+    {
+      "id": 56,
+      "name": "Khorazm",
+      "kind": "region",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 57,
+      "name": "Qashqadaryo",
+      "kind": "region",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 58,
+      "name": "Baharak",
+      "kind": "other",
+      "parent_id": 1,
+      "country_code": "AF"
+    },
+    {
+      "id": 59,
+      "name": "Faizabad",
+      "kind": "other",
+      "parent_id": 1,
+      "country_code": "AF"
+    },
+    {
+      "id": 60,
+      "name": "Kabul",
+      "kind": "other",
+      "parent_id": 1,
+      "country_code": "AF"
+    },
+    {
+      "id": 61,
+      "name": "Kishm",
+      "kind": "other",
+      "parent_id": 1,
+      "country_code": "AF"
+    },
+    {
+      "id": 62,
+      "name": "Mazar-e Sharif",
+      "kind": "other",
+      "parent_id": 1,
+      "country_code": "AF"
+    },
+    {
+      "id": 63,
+      "name": "Taloqan",
+      "kind": "other",
+      "parent_id": 1,
+      "country_code": "AF"
+    },
+    {
+      "id": 64,
+      "name": "Sydney",
+      "kind": "other",
+      "parent_id": 32,
+      "country_code": "AU"
+    },
+    {
+      "id": 65,
+      "name": "Brisbane",
+      "kind": "other",
+      "parent_id": 33,
+      "country_code": "AU"
+    },
+    {
+      "id": 66,
+      "name": "Astara",
+      "kind": "other",
+      "parent_id": 3,
+      "country_code": "AZ"
+    },
+    {
+      "id": 67,
+      "name": "Baku",
+      "kind": "other",
+      "parent_id": 3,
+      "country_code": "AZ"
+    },
+    {
+      "id": 68,
+      "name": "Barda",
+      "kind": "other",
+      "parent_id": 3,
+      "country_code": "AZ"
+    },
+    {
+      "id": 69,
+      "name": "Gandja",
+      "kind": "other",
+      "parent_id": 3,
+      "country_code": "AZ"
+    },
+    {
+      "id": 70,
+      "name": "Mingechaur",
+      "kind": "other",
+      "parent_id": 3,
+      "country_code": "AZ"
+    },
+    {
+      "id": 71,
+      "name": "Qabala",
+      "kind": "other",
+      "parent_id": 3,
+      "country_code": "AZ"
+    },
+    {
+      "id": 72,
+      "name": "Sumqayıt",
+      "kind": "other",
+      "parent_id": 3,
+      "country_code": "AZ"
+    },
+    {
+      "id": 73,
+      "name": "Hohhot",
+      "kind": "other",
+      "parent_id": 34,
+      "country_code": "CN"
+    },
+    {
+      "id": 74,
+      "name": "Xilinhot",
+      "kind": "other",
+      "parent_id": 34,
+      "country_code": "CN"
+    },
+    {
+      "id": 75,
+      "name": "Artux",
+      "kind": "other",
+      "parent_id": 35,
+      "country_code": "CN"
+    },
+    {
+      "id": 76,
+      "name": "Kashi",
+      "kind": "other",
+      "parent_id": 35,
+      "country_code": "CN"
+    },
+    {
+      "id": 77,
+      "name": "Ürümqi",
+      "kind": "other",
+      "parent_id": 35,
+      "country_code": "CN"
+    },
+    {
+      "id": 78,
+      "name": "Beijing",
+      "kind": "other",
+      "parent_id": 6,
+      "country_code": "CN"
+    },
+    {
+      "id": 79,
+      "name": "Akmola",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 80,
+      "name": "Akshukur",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 81,
+      "name": "Aktau",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 82,
+      "name": "Aktobe",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 83,
+      "name": "Almaty",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 84,
+      "name": "Aral",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 85,
+      "name": "Arkalyk",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 86,
+      "name": "Arys'",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 87,
+      "name": "Astana",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 88,
+      "name": "Atyrau",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 89,
+      "name": "Ayagoz",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 90,
+      "name": "Bayseit",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 91,
+      "name": "Bektobe",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 92,
+      "name": "Boralday",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 93,
+      "name": "Charyn",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 94,
+      "name": "Chilik",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 95,
+      "name": "Chu",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 96,
+      "name": "Chulakkurgan",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 97,
+      "name": "Ekibastuz",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 98,
+      "name": "Energeticheskiy",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 99,
+      "name": "Esik",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 100,
+      "name": "Kandyagash",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 101,
+      "name": "Karaganda",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 102,
+      "name": "Kaskelen",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 103,
+      "name": "Kazalinsk",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 104,
+      "name": "Kokshetau",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 105,
+      "name": "Kostanay",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 106,
+      "name": "Kyzylorda",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 107,
+      "name": "Myrzakent",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 108,
+      "name": "Novokazalinsk",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 109,
+      "name": "Oral",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 110,
+      "name": "Öskemen",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 111,
+      "name": "Pavlodar",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 112,
+      "name": "Pavlodarskaya",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 113,
+      "name": "Petropavl",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 114,
+      "name": "Sarkand",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 115,
+      "name": "Satpayev",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 116,
+      "name": "Semay",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 117,
+      "name": "Sergeyevka",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 118,
+      "name": "Shchuchinsk",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 119,
+      "name": "Sholakkorgan",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 120,
+      "name": "Shymkent",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 121,
+      "name": "Taldykorgan",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 122,
+      "name": "Taraz",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 123,
+      "name": "Türkistan",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 124,
+      "name": "Urkendeu",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 125,
+      "name": "Ushtobe",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 126,
+      "name": "Ust'-Kamenogorskiy",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 127,
+      "name": "Zaisan",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 128,
+      "name": "Zhanaozen",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 129,
+      "name": "Zhanatas",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 130,
+      "name": "Zharkent",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 131,
+      "name": "Zhetisay",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 132,
+      "name": "Zhezkazgan",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 133,
+      "name": "Zhibek Zholy",
+      "kind": "other",
+      "parent_id": 14,
+      "country_code": "KZ"
+    },
+    {
+      "id": 134,
+      "name": "Baetov",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 135,
+      "name": "Bash-Kaindy",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 136,
+      "name": "Bishkek",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 137,
+      "name": "Bokonbayevo",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 138,
+      "name": "Eski-Nookat",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 139,
+      "name": "Isfana",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 140,
+      "name": "Jalal-Abad",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 141,
+      "name": "Kara-Balta",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 142,
+      "name": "Kochkor",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 143,
+      "name": "Naryn",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 144,
+      "name": "Osh",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 145,
+      "name": "Talas",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 146,
+      "name": "Toktogul",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 147,
+      "name": "Uchar",
+      "kind": "other",
+      "parent_id": 15,
+      "country_code": "KG"
+    },
+    {
+      "id": 148,
+      "name": "Altai",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 149,
+      "name": "Baruunturuun",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 150,
+      "name": "Batnorov",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 151,
+      "name": "Bayan-Ulgii",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 152,
+      "name": "Baynhongor",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 153,
+      "name": "Choibalsan",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 154,
+      "name": "Dalandzadgad",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 155,
+      "name": "Dashbalbar",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 156,
+      "name": "Hentiy",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 157,
+      "name": "Hovd",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 158,
+      "name": "Ölgii",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 159,
+      "name": "Orkhon",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 160,
+      "name": "Sain-Shand",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 161,
+      "name": "Tsetserleg",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 162,
+      "name": "Ul'gey",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 163,
+      "name": "Ulaanbaatar",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 164,
+      "name": "Ulaangom",
+      "kind": "other",
+      "parent_id": 16,
+      "country_code": "MN"
+    },
+    {
+      "id": 165,
+      "name": "Karakol",
+      "kind": "other",
+      "parent_id": 39,
+      "country_code": "RU"
+    },
+    {
+      "id": 166,
+      "name": "Ufa",
+      "kind": "other",
+      "parent_id": 40,
+      "country_code": "RU"
+    },
+    {
+      "id": 167,
+      "name": "Ulan-Ude",
+      "kind": "other",
+      "parent_id": 41,
+      "country_code": "RU"
+    },
+    {
+      "id": 168,
+      "name": "Shali",
+      "kind": "other",
+      "parent_id": 42,
+      "country_code": "RU"
+    },
+    {
+      "id": 169,
+      "name": "Irkutsk",
+      "kind": "other",
+      "parent_id": 43,
+      "country_code": "RU"
+    },
+    {
+      "id": 170,
+      "name": "Nalchik",
+      "kind": "other",
+      "parent_id": 44,
+      "country_code": "RU"
+    },
+    {
+      "id": 171,
+      "name": "Petropavlovskkamchatskiy",
+      "kind": "other",
+      "parent_id": 46,
+      "country_code": "RU"
+    },
+    {
+      "id": 172,
+      "name": "Kazan",
+      "kind": "other",
+      "parent_id": 48,
+      "country_code": "RU"
+    },
+    {
+      "id": 173,
+      "name": "Kyzyl",
+      "kind": "other",
+      "parent_id": 49,
+      "country_code": "RU"
+    },
+    {
+      "id": 174,
+      "name": "Salekhard",
+      "kind": "other",
+      "parent_id": 50,
+      "country_code": "RU"
+    },
+    {
+      "id": 175,
+      "name": "Kaliningrad",
+      "kind": "other",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 176,
+      "name": "Krasnodar",
+      "kind": "other",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 177,
+      "name": "Makhachkala",
+      "kind": "other",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 178,
+      "name": "Moscow",
+      "kind": "other",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 179,
+      "name": "Tyumen",
+      "kind": "other",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 180,
+      "name": "Vladivostok",
+      "kind": "other",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 181,
+      "name": "Yekaterinburg",
+      "kind": "other",
+      "parent_id": 21,
+      "country_code": "RU"
+    },
+    {
+      "id": 182,
+      "name": "Busan",
+      "kind": "other",
+      "parent_id": 22,
+      "country_code": "KR"
+    },
+    {
+      "id": 183,
+      "name": "Dushanbe",
+      "kind": "other",
+      "parent_id": 24,
+      "country_code": "TJ"
+    },
+    {
+      "id": 184,
+      "name": "Istaravshan",
+      "kind": "other",
+      "parent_id": 24,
+      "country_code": "TJ"
+    },
+    {
+      "id": 185,
+      "name": "Kangurt",
+      "kind": "other",
+      "parent_id": 24,
+      "country_code": "TJ"
+    },
+    {
+      "id": 186,
+      "name": "Kanibadam",
+      "kind": "other",
+      "parent_id": 24,
+      "country_code": "TJ"
+    },
+    {
+      "id": 187,
+      "name": "Khorog",
+      "kind": "other",
+      "parent_id": 24,
+      "country_code": "TJ"
+    },
+    {
+      "id": 188,
+      "name": "Khujand",
+      "kind": "other",
+      "parent_id": 24,
+      "country_code": "TJ"
+    },
+    {
+      "id": 189,
+      "name": "Kofarnihon",
+      "kind": "other",
+      "parent_id": 24,
+      "country_code": "TJ"
+    },
+    {
+      "id": 190,
+      "name": "Kulob",
+      "kind": "other",
+      "parent_id": 24,
+      "country_code": "TJ"
+    },
+    {
+      "id": 191,
+      "name": "Murghab",
+      "kind": "other",
+      "parent_id": 24,
+      "country_code": "TJ"
+    },
+    {
+      "id": 192,
+      "name": "Panjakent",
+      "kind": "other",
+      "parent_id": 24,
+      "country_code": "TJ"
+    },
+    {
+      "id": 193,
+      "name": "Rushan",
+      "kind": "other",
+      "parent_id": 24,
+      "country_code": "TJ"
+    },
+    {
+      "id": 194,
+      "name": "Gölcük",
+      "kind": "other",
+      "parent_id": 53,
+      "country_code": "TR"
+    },
+    {
+      "id": 195,
+      "name": "Alanya",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 196,
+      "name": "Ankara",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 197,
+      "name": "Antalya",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 198,
+      "name": "Bursa",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 199,
+      "name": "Erzincan",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 200,
+      "name": "Fatsa",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 201,
+      "name": "Hakkari",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 202,
+      "name": "Igdir",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 203,
+      "name": "Istanbul",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 204,
+      "name": "Izmir",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 205,
+      "name": "Kirsehir",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 206,
+      "name": "Muğla",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 207,
+      "name": "Sakarya",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 208,
+      "name": "Sanlıurfa",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 209,
+      "name": "Tarsus",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 210,
+      "name": "Trabzon",
+      "kind": "other",
+      "parent_id": 25,
+      "country_code": "TR"
+    },
+    {
+      "id": 211,
+      "name": "Feodosiya",
+      "kind": "other",
+      "parent_id": 55,
+      "country_code": "UA"
+    },
+    {
+      "id": 212,
+      "name": "Yangiariq",
+      "kind": "other",
+      "parent_id": 56,
+      "country_code": "UZ"
+    },
+    {
+      "id": 213,
+      "name": "Angren",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 214,
+      "name": "Bukhara",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 215,
+      "name": "Chirchik",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 216,
+      "name": "Fergana",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 217,
+      "name": "Gulistan",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 218,
+      "name": "Jizzakh",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 219,
+      "name": "Khavast",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 220,
+      "name": "Kokan",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 221,
+      "name": "Navoi",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 222,
+      "name": "Qarshi",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 223,
+      "name": "Samaqand",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 224,
+      "name": "Shakhrisabz",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 225,
+      "name": "Tashkent",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 226,
+      "name": "Urgut",
+      "kind": "other",
+      "parent_id": 31,
+      "country_code": "UZ"
+    },
+    {
+      "id": 227,
+      "name": "Sükhbaatar",
+      "kind": "locality",
+      "parent_id": 16,
+      "country_code": null
+    },
+    {
+      "id": 228,
+      "name": "Karakol",
+      "kind": "locality",
+      "parent_id": 15,
+      "country_code": null
+    }
+  ],
+  "cts_category": [
+    {
+      "id": 1,
+      "code": "staff",
+      "name": "Staff"
+    },
+    {
+      "id": 2,
+      "code": "public",
+      "name": "Public"
+    },
+    {
+      "id": 3,
+      "code": "unclear",
+      "name": "Unclear"
+    },
+    {
+      "id": 4,
+      "code": "advocacy",
+      "name": "Advocacy"
+    },
+    {
+      "id": 5,
+      "code": "aid-organisation",
+      "name": "Aid Organisation"
+    },
+    {
+      "id": 6,
+      "code": "artist",
+      "name": "Artist"
+    },
+    {
+      "id": 7,
+      "code": "business",
+      "name": "Business"
+    },
+    {
+      "id": 8,
+      "code": "charity",
+      "name": "Charity"
+    },
+    {
+      "id": 9,
+      "code": "cultural-organisation",
+      "name": "Cultural Organisation"
+    },
+    {
+      "id": 10,
+      "code": "dance",
+      "name": "Dance"
+    },
+    {
+      "id": 11,
+      "code": "education-organisation",
+      "name": "Education Organisation"
+    },
+    {
+      "id": 12,
+      "code": "educator",
+      "name": "Educator"
+    },
+    {
+      "id": 13,
+      "code": "food",
+      "name": "Food"
+    },
+    {
+      "id": 14,
+      "code": "government",
+      "name": "Government"
+    },
+    {
+      "id": 15,
+      "code": "media",
+      "name": "Media"
+    },
+    {
+      "id": 16,
+      "code": "music",
+      "name": "Music"
+    },
+    {
+      "id": 17,
+      "code": "other",
+      "name": "Other"
+    },
+    {
+      "id": 18,
+      "code": "personal",
+      "name": "Personal"
+    },
+    {
+      "id": 19,
+      "code": "photographer",
+      "name": "Photographer"
+    },
+    {
+      "id": 20,
+      "code": "political",
+      "name": "Political"
+    },
+    {
+      "id": 21,
+      "code": "travel",
+      "name": "Travel"
+    },
+    {
+      "id": 22,
+      "code": "videographer",
+      "name": "Videographer"
+    },
+    {
+      "id": 23,
+      "code": "writer",
+      "name": "Writer"
+    }
+  ],
+  "cts_channel_type": [
+    {
+      "id": 1,
+      "code": "email",
+      "name": "Email",
+      "value_kind": "email"
+    },
+    {
+      "id": 2,
+      "code": "website",
+      "name": "Website",
+      "value_kind": "url"
+    },
+    {
+      "id": 3,
+      "code": "bluesky",
+      "name": "Bluesky",
+      "value_kind": "url"
+    },
+    {
+      "id": 4,
+      "code": "facebook",
+      "name": "Facebook",
+      "value_kind": "url"
+    },
+    {
+      "id": 5,
+      "code": "instagram",
+      "name": "Instagram",
+      "value_kind": "url"
+    },
+    {
+      "id": 6,
+      "code": "threads",
+      "name": "Threads",
+      "value_kind": "url"
+    },
+    {
+      "id": 7,
+      "code": "tiktok",
+      "name": "TikTok",
+      "value_kind": "url"
+    },
+    {
+      "id": 8,
+      "code": "twitter",
+      "name": "X/Twitter",
+      "value_kind": "url"
+    },
+    {
+      "id": 9,
+      "code": "substack",
+      "name": "Substack",
+      "value_kind": "url"
+    },
+    {
+      "id": 10,
+      "code": "youtube",
+      "name": "YouTube",
+      "value_kind": "url"
+    },
+    {
+      "id": 11,
+      "code": "reddit",
+      "name": "Reddit",
+      "value_kind": "url"
+    },
+    {
+      "id": 12,
+      "code": "phone",
+      "name": "Phone",
+      "value_kind": "phone"
+    },
+    {
+      "id": 13,
+      "code": "signal",
+      "name": "Signal",
+      "value_kind": "text"
+    },
+    {
+      "id": 14,
+      "code": "telegram",
+      "name": "Telegram",
+      "value_kind": "text"
+    },
+    {
+      "id": 15,
+      "code": "viber",
+      "name": "Viber",
+      "value_kind": "phone"
+    },
+    {
+      "id": 16,
+      "code": "whatsapp",
+      "name": "WhatsApp",
+      "value_kind": "text"
+    }
+  ]
+}
