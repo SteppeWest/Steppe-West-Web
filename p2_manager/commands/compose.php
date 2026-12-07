@@ -1,7 +1,7 @@
 #!/usr/bin/env php
 <?php
 // p2_manager/commands/compose.php
-// Runs `composer update` in the p2-yii2 directory,
+// Runs `composer update` in the p2_yii2 directory,
 // only prints on failure.
 
 require_once __DIR__ . '/../lib/Remote.php';
@@ -10,9 +10,9 @@ $remote = Remote::parseFlag($args);
 
 require_once __DIR__ . '/../lib/Console.php';
 
-$projectDir = realpath(__DIR__ . '/../../p2-yii2');
+$projectDir = realpath(__DIR__ . '/../../p2_yii2');
 if (!$projectDir || !is_dir($projectDir)) {
-	fwrite(STDERR, "Error: p2-yii2 not found.\n");
+	fwrite(STDERR, "Error: p2_yii2 not found.\n");
 	exit(1);
 }
 

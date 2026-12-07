@@ -30,8 +30,8 @@ function rrmdir_contents(string $dir): void {
 	}
 }
 
-// pattern for each runtime folder under p2-yii2/*/runtime/*
-$pattern = __DIR__ . '/../../p2-yii2/*/runtime/*';
+// pattern for each runtime folder under p2_yii2/*/runtime/*
+$pattern = __DIR__ . '/../../p2_yii2/*/runtime/*';
 
 $didClean = false;
 foreach (glob($pattern, GLOB_ONLYDIR) ?: [] as $runtimeDir) {

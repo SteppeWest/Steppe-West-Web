@@ -3,11 +3,11 @@
 class MinifyManager
 {
 	private const PHP_VIEW_DIRS = [
-		'p2-yii2/backend/views',
-		'p2-yii2/frontend/views',
+		'p2_yii2/backend/views',
+		'p2_yii2/frontend/views',
 	];
 
-	private const STATIC_ROOT = 'p2-yii2/static';
+	private const STATIC_ROOT = 'p2_yii2/static';
 
 	public static function run(): int
 	{

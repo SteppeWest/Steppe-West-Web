@@ -13,7 +13,7 @@ Setup instructions: p2_manager/STATUS.txt; example: p2_manager/credentials.examp
 
   help             Show this help text
   clean [-r]       Clear runtime files & published assets (local or remote)
-  compose [-r]     Run composer update in p2-yii2 (local or remote)
+  compose [-r]     Run composer update in p2_yii2 (local or remote)
   init [-r]        Initialize environment (local or remote)
   backup [-r]      Database & codebase backup (local or remote)
   update [-r]      GitHub sync (remote only)

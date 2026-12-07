@@ -52,7 +52,7 @@ Existing progress and blockers (not production-ready deployment)
 ---------------------------------------------------------------
 * help: works; command names are validated before locating command scripts.
 * minify: substantial local implementation for PHP view pairs and static CSS/JS
-  pairs. It scans p2-yii2/static, not backend/assets/lib. Its timestamp-driven
+  pairs. It scans p2_yii2/static, not backend/assets/lib. Its timestamp-driven
   source/working-file direction and PHP/HTML whitespace transformations need
   careful review before use; it can overwrite files. External minifiers needed.
 * init: implementation exists for Yii init, public-root relocation and htaccess.
@@ -64,7 +64,7 @@ Existing progress and blockers (not production-ready deployment)
   The recursive helper also needs symlink/path containment safeguards.
 * compose: runs local composer update; -r is parsed but ignored. A reproducible
   production deployment should install a reviewed committed lockfile, not update
-  dependencies. Repository ignore rules currently omit p2-yii2/composer.lock.
+  dependencies. Repository ignore rules currently omit p2_yii2/composer.lock.
 * backup: DB dump, ZIP and transfer pieces exist, but require repair/testing.
   Files and Backup disagree about storage paths/timestamp ownership; ZIP SQL
   input paths are inconsistent. scpGet returns zero for success, while callers
@@ -92,7 +92,7 @@ Site-specific and environment assumptions still to resolve
 * Backup.php and Files.php still hardcode Australia/Brisbane for timestamps.
   Shared across both copies, but a personal/environment default, not universal.
 * Homebrew and /usr/local executable paths assume a macOS/local tool setup.
-* p2-yii2, public_html, z_gitignore and backup directories are layout conventions,
+* p2_yii2, public_html, z_gitignore and backup directories are layout conventions,
   not Steppe West branding. Future overrides must be configuration, not forks.
 * init hardcodes public_html/sub_backend. The existing yii_hostinger p2init and
   ignore rules refer to sub_admin. Resolve that before using either initializer.
@@ -106,6 +106,12 @@ Site-specific and environment assumptions still to resolve
 
 Verification scope
 ------------------
+Run php p2_manager/tests/check-web-paths.php from the project root to statically
+check development/production entry-script application paths, including installed
+public index scripts. It resolves requires from their intended public locations
+without executing Yii or contacting a database. This does not replace dependency,
+runtime configuration, permissions or HTTP smoke tests after deployment.
+
 Rename/config checks use syntax lint, help/invalid-command invocations, synthetic
 config files, byte comparisons and Git ignore checks only. No deployment, SSH,
 database dump/import, cleanup, initializer or minification has been executed.

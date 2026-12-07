@@ -10,7 +10,7 @@ The essential structure is...
 root/
 ├─ docs/
 │  └─ // Whatever docs I publish
-├─ p2-yii2/
+├─ p2_yii2/
 │  ├─ // Yii2 application
 │  ├─ backend/
 │  ├─ common/

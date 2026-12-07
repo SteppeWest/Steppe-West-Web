@@ -50,8 +50,8 @@ echo Console::ok("done\n");
 // 2) Create ZIP
 Console::info("Creating ZIP… ");
 $patterns = [
-	'p2-yii2/vendor/*',
-	'p2-yii2/*/runtime/*/*',
+	'p2_yii2/vendor/*',
+	'p2_yii2/*/runtime/*/*',
 	'public_html/assets/*',
 	'public_html/sub_*/assets/*',
 ];
@@ -60,7 +60,7 @@ $exFlags = array_map(fn($p) => '-x '.escapeshellarg($p), $patterns);
 if ($remote) {
 	$remoteZip = $backup->zipRemotePath();
 	$zipCmd    = sprintf(
-		'cd ~/'.SSH_REMOTE_DIR.' && zip -r -q %s p2-yii2 public_html %s %s',
+		'cd ~/'.SSH_REMOTE_DIR.' && zip -r -q %s p2_yii2 public_html %s %s',
 		escapeshellarg($remoteZip),
 		escapeshellarg(basename($sqlLocal)),
 		implode(' ', $exFlags)
@@ -70,7 +70,7 @@ if ($remote) {
 	Ssh::scpGet($remoteZip, $zipLocal) && Ssh::run("rm ".escapeshellarg($remoteZip), true, SSH_REMOTE_DIR);
 } else {
 	$zipCmd = sprintf(
-		'cd %s && zip -r -q %s p2-yii2 public_html %s %s',
+		'cd %s && zip -r -q %s p2_yii2 public_html %s %s',
 		escapeshellarg(realpath(__DIR__.'/../../')),
 		escapeshellarg($zipLocal),
 		escapeshellarg(basename($sqlLocal)),

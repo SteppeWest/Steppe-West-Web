@@ -1,9 +1,9 @@
 <?php
 $endpoint = 'frontend';
-$appfolder  = 'p2-yii2';
+$appfolder  = 'p2_yii2';
 
-defined('YII_DEBUG') or define('YII_DEBUG', true);
-defined('YII_ENV') or define('YII_ENV', 'dev');
+defined('YII_DEBUG') or define('YII_DEBUG', false);
+defined('YII_ENV') or define('YII_ENV', 'prod');
 
 require __DIR__ . '/../' . $appfolder . '/vendor/autoload.php';
 require __DIR__ . '/../' . $appfolder . '/vendor/yiisoft/yii2/Yii.php';

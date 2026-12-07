@@ -11,7 +11,7 @@ $env = $remote ? 'Production' : 'Development';
 // 2) Run Yii init (overwrite)
 Console::info("Running Yii init ({$env})… ");
 $initCmd = sprintf(
-    'cd p2-yii2 && php init --env=%s --overwrite=1',
+    'cd p2_yii2 && php init --env=%s --overwrite=1',
     escapeshellarg($env)
 );
 $code = Ssh::run($initCmd, $remote, SSH_REMOTE_DIR);
@@ -39,7 +39,7 @@ Console::info("Deploying frontend… ");
 $front = implode(' && ', [
     'rm -rf public_html/*',                    // wipe everything
     'mkdir -p public_html/sub_backend',        // recreate sub_backend
-    'mv p2-yii2/frontend/web/* public_html/',
+    'mv p2_yii2/frontend/web/* public_html/',
 ]);
 $code = Ssh::run($front, $remote, SSH_REMOTE_DIR);
 if ($code !== 0) {
@@ -52,7 +52,7 @@ echo Console::ok("done\n");
 Console::info("Deploying backend… ");
 $back = implode(' && ', [
     'rm -rf public_html/sub_backend/*',
-    'mv p2-yii2/backend/web/* public_html/sub_backend/',
+    'mv p2_yii2/backend/web/* public_html/sub_backend/',
 ]);
 $code = Ssh::run($back, $remote, SSH_REMOTE_DIR);
 if ($code !== 0) {
@@ -64,8 +64,8 @@ echo Console::ok("done\n");
 // 6) Copy htaccess into both
 Console::info("Copying .htaccess files… ");
 $ht = implode(' && ', [
-    'cp p2-yii2/environments/yii.htaccess public_html/.htaccess',
-    'cp p2-yii2/environments/yii.htaccess public_html/sub_backend/.htaccess',
+    'cp p2_yii2/environments/yii.htaccess public_html/.htaccess',
+    'cp p2_yii2/environments/yii.htaccess public_html/sub_backend/.htaccess',
 ]);
 $code = Ssh::run($ht, $remote, SSH_REMOTE_DIR);
 if ($code !== 0) {
