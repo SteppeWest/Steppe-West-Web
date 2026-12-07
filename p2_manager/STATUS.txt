@@ -66,10 +66,13 @@ Existing progress and blockers (not production-ready deployment)
   pairs. It scans p2_yii2/static, not backend/assets/lib. Its timestamp-driven
   source/working-file direction and PHP/HTML whitespace transformations need
   careful review before use; it can overwrite files. External minifiers needed.
-* init: implementation exists for Yii init, public-root relocation and htaccess.
-  It overwrites Yii environment configuration, deletes public files recursively
-  and moves web files. Not an incremental deployment command; do not run on an
-  established site without redesign/review. Its globs omit hidden web files.
+* init: wraps the unmodified Yii initializer in p2_yii2/, then moves only web
+  files it reports generating/overwriting or confirming unchanged. Existing
+  public entries may be replaced, with prior differing copies preserved under
+  .config/init-backups/. Existing .htaccess and favicon.ico are always kept.
+  Shared environments/yii.htaccess and environments/favicon.ico fill missing
+  files at public_html/ and public_html/sub_backend/. No public-directory wipe.
+  Hidden/nested web files are supported; OS .DS_Store files are not published.
 * clean: local runtime cleanup exists, but -r and --dry-run are parsed and then
   ignored. Do NOT rely on either flag. It does not clean published web assets.
   The recursive helper also needs symlink/path containment safeguards.
@@ -82,10 +85,9 @@ Existing progress and blockers (not production-ready deployment)
   test it as truthy. Several failures are unchecked; completion can be misleading.
   The remote inline Db::dump call does not propagate its exit status. Remote
   working-directory/tilde escaping and directory creation also need repair.
-* Ssh::run: contains nested sprintf formatting and an unquoted SSH alias / remote
-  working directory. Percent signs and spaces can break commands. SSH_PORT is
-  not explicitly used; the alias must provide it. Do not treat remote tools as
-  tested simply because local help works.
+* Ssh::run: SSH alias and remote directory are quoted, with SSH_PORT validated
+  and passed explicitly when configured. Spaces/percent signs are tested with
+  mocked SSH. The live host and SSH authentication have not been tested.
 * Db::dump: uses MYSQL_PWD rather than a command-line password, but host/user/name
   shell arguments still need quoting. The manager credentials are independent of
   Yii's own environment config; they must not silently target the wrong database.
@@ -106,7 +108,7 @@ Site-specific and environment assumptions still to resolve
 * p2_yii2, public_html, z_gitignore and backup directories are layout conventions,
   not Steppe West branding. Future overrides must be configuration, not forks.
 * init hardcodes public_html/sub_backend. The existing yii_hostinger p2init and
-  ignore rules refer to sub_admin. Resolve that before using either initializer.
+  ignore rules refer to sub_admin. Resolve that before using the legacy p2init.
   The legacy p2init has not been changed or run by this generalisation.
 * Steppe West's release branch is steppe; no branch/repository/deploy-key policy
   or merge-triggered deployment is implemented in this manager yet.
@@ -117,6 +119,34 @@ Site-specific and environment assumptions still to resolve
 
 Verification scope
 ------------------
+Init usage (from the project root):
+  ./p2y init --dry-run
+  ./p2y init
+  ./p2y init --overwrite=n
+  ./p2y init --env=Production --dry-run
+  ./p2y init --remote --dry-run
+  ./p2y init --remote
+The short SSH switch is -r. Local default is Development; SSH default is
+Production. --env overrides that choice. Without --overwrite, Yii's overwrite
+prompts remain interactive. --overwrite=y or n is passed to Yii, not to the
+protected-resource copying step. Stock Yii init still controls its normal
+config generation, cookie keys, permissions and environment-file handling.
+The wrapper neither edits nor replaces the Yii initializer.
+
+Local --dry-run inspects templates and lists planned operations without running
+Yii or creating files/changing keys/permissions. Remote --dry-run prints the
+SSH invocation only: it does not connect or claim to inspect remote state.
+Applied remote init requires the current shared p2y/p2_manager already on the
+host and SSH_ALIAS/SSH_REMOTE_DIR configured locally. It runs the remote p2y
+wrapper there; it does not deploy code or transfer private DB settings.
+Provision .config/db-prod.php separately before trying to use the site.
+Stale public files absent from the selected environment are not auto-deleted;
+review old development index-test.php files before exposing a production site.
+
+Run php p2_manager/tests/check-init.php for temporary filesystem fixtures and a
+temporary project using the actual stock Yii initializer. SSH is mocked, never
+connected. Tests cover cwd/environment, child failure, dry-run, selective moves,
+backups, hidden files, custom resources, uploads, and unsafe symlink rejection.
 Run php p2_manager/tests/check-private-db.php for isolated synthetic tests of
 development/production template and installed config loading, missing/invalid
 private config rejection and prevention of cross-environment fallback.
@@ -127,5 +157,6 @@ without executing Yii or contacting a database. This does not replace dependency
 runtime configuration, permissions or HTTP smoke tests after deployment.
 
 Rename/config checks use syntax lint, help/invalid-command invocations, synthetic
-config files, byte comparisons and Git ignore checks only. No deployment, SSH,
-database dump/import, cleanup, initializer or minification has been executed.
+config files, byte comparisons and Git ignore checks. Init tests run only in
+temporary fixtures. No real-project initializer, deployment, SSH connection,
+database dump/import, cleanup or minification has been executed.

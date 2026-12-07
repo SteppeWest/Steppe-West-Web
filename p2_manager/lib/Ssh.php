@@ -16,23 +16,39 @@ class Ssh
 	public static function run(string $cmd, bool $remote = false, ?string $remoteDir = null, bool $allocateTty = true): int
 	{
 		if ($remote) {
-			// load SSH constants
-			require_once __DIR__ . '/Credentials.php'; Credentials::load();
-			$remoteDir = $remoteDir ?? SSH_REMOTE_DIR;
-			$sshFlags = $allocateTty ? '-t' : '';
-			$full = sprintf(
-				'ssh %s %s %s',
-				$sshFlags,
-				SSH_ALIAS,
-				escapeshellarg(sprintf('cd ~/%%s && %s', $cmd)),
-			);
-			$ssh = sprintf($full, $remoteDir);
-			passthru($ssh, $code);
-			return $code;
+			passthru(self::command($cmd, $remoteDir, $allocateTty), $code);
 		} else {
 			passthru($cmd, $code);
-			return $code;
 		}
+		return $code;
+	}
+
+	/** Build one quoted SSH command without opening a connection. */
+	public static function command(string $cmd, ?string $remoteDir = null, bool $allocateTty = true): string
+	{
+		require_once __DIR__ . '/Credentials.php';
+		Credentials::load();
+		if (!defined('SSH_ALIAS') || !is_string(SSH_ALIAS) || SSH_ALIAS === '' || str_starts_with(SSH_ALIAS, '-')) {
+			throw new RuntimeException('Configure a valid SSH_ALIAS.');
+		}
+		$remoteDir ??= defined('SSH_REMOTE_DIR') ? SSH_REMOTE_DIR : '';
+		if (str_starts_with($remoteDir, '~/')) $remoteDir = substr($remoteDir, 2);
+		$parts = explode('/', trim($remoteDir, '/'));
+		if ($remoteDir === '' || $remoteDir === '/' || in_array('..', $parts, true)
+			|| in_array('.', $parts, true) || preg_match('/[\\x00-\\x1f]/', $remoteDir)) {
+			throw new RuntimeException('Configure a specific remote project directory, not the home/root directory.');
+		}
+		$directory = str_starts_with($remoteDir, '/')
+			? escapeshellarg($remoteDir)
+			: '"$HOME"/' . escapeshellarg($remoteDir);
+		$ssh = 'ssh' . ($allocateTty ? ' -t' : '');
+		if (defined('SSH_PORT')) {
+			$port = filter_var(SSH_PORT, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 65535]]);
+			if ($port === false) throw new RuntimeException('Invalid SSH_PORT.');
+			$ssh .= ' -p ' . $port;
+		}
+		return $ssh . ' -- ' . escapeshellarg(SSH_ALIAS) . ' '
+			. escapeshellarg('cd ' . $directory . ' && ' . $cmd);
 	}
 
 	/**
