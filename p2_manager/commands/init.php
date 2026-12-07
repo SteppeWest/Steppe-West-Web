@@ -1,8 +1,8 @@
 #!/usr/bin/env php
 <?php
-// sw_manager/commands/init.php
+// p2_manager/commands/init.php
 
-$args   = $GLOBALS['sw_args'] ?? [];
+$args   = $GLOBALS['p2y_args'] ?? [];
 $remote = Remote::parseFlag($args);
 
 // 1) Determine environment

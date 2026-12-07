@@ -1,6 +1,6 @@
 #!/usr/bin/env php
 <?php
-// sw_manager/lib/Db.php
+// p2_manager/lib/Db.php
 
 class Db
 {
@@ -13,7 +13,7 @@ class Db
 	 */
 	public static function dump(string $outputPath): int
 	{
-		require_once __DIR__ . '/../credentials.php';
+		require_once __DIR__ . '/Credentials.php'; Credentials::load();
 
 		// Use MYSQL_PWD to avoid "-pPASSWORD" warning,
 		// and skip tablespace-related errors.

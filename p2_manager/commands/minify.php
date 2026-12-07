@@ -1,6 +1,6 @@
 #!/usr/bin/env php
 <?php
-// sw_manager/commands/minify.php
+// p2_manager/commands/minify.php
 
 require_once __DIR__ . '/../lib/MinifyManager.php';
 

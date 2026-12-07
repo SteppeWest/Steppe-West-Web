@@ -1,5 +1,5 @@
 <?php
-// sw_manager/lib/Backup.php
+// p2_manager/lib/Backup.php
 
 class Backup
 {
@@ -17,12 +17,12 @@ class Backup
 
 	private function zipFilename(): string
 	{
-		return "sw_{$this->timestamp}_{$this->suffix}.zip";
+		return "p2y_{$this->timestamp}_{$this->suffix}.zip";
 	}
 
 	private function sqlFilename(): string
 	{
-		require __DIR__ . '/../credentials.php';
+		require_once __DIR__ . '/Credentials.php'; Credentials::load();
 		return DB_NAME . "_{$this->timestamp}_{$this->suffix}.sql";
 	}
 
@@ -44,7 +44,7 @@ class Backup
 	/** Remote paths (relative to home) **/
 	public function zipRemotePath(): string
 	{
-		require __DIR__ . '/../credentials.php';
+		require_once __DIR__ . '/Credentials.php'; Credentials::load();
 		return sprintf(
 			'~/'.SSH_REMOTE_DIR.'/z_gitignore/backup/%s',
 			$this->zipFilename()
@@ -53,7 +53,7 @@ class Backup
 
 	public function sqlRemotePath(): string
 	{
-		require __DIR__ . '/../credentials.php';
+		require_once __DIR__ . '/Credentials.php'; Credentials::load();
 		return sprintf(
 			'~/'.SSH_REMOTE_DIR.'/z_gitignore/data/dumps/%s',
 			$this->sqlFilename()

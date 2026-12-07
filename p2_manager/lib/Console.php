@@ -1,6 +1,6 @@
 #!/usr/bin/env php
 <?php
-// sw_manager/lib/Console.php
+// p2_manager/lib/Console.php
 
 class Console
 {

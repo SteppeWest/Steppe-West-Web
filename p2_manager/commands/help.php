@@ -1,11 +1,15 @@
 #!/usr/bin/env php
 <?php
-// sw_manager/commands/help.php
+// p2_manager/commands/help.php
 
 require_once __DIR__ . '/../lib/Console.php';
 
 echo <<<HELP
-Steppe West CLI (“sw”) — available commands:
+Yii project CLI (“p2y”) — available commands:
+
+Work in progress: see p2_manager/STATUS.txt before running mutating commands.
+Configuration: .config/credentials.php (or P2Y_CREDENTIALS_FILE override).
+Setup instructions: p2_manager/STATUS.txt; example: p2_manager/credentials.example.php.
 
   help             Show this help text
   clean [-r]       Clear runtime files & published assets (local or remote)
@@ -24,7 +28,7 @@ Steppe West CLI (“sw”) — available commands:
   …
 
 Usage:
-  sw <command> [args…]
+  ./p2y <command> [args…]
 
 HELP;
 

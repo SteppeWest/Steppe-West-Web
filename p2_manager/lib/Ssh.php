@@ -1,6 +1,6 @@
 #!/usr/bin/env php
 <?php
-// sw_manager/lib/Ssh.php
+// p2_manager/lib/Ssh.php
 
 class Ssh
 {
@@ -17,7 +17,7 @@ class Ssh
 	{
 		if ($remote) {
 			// load SSH constants
-			require_once __DIR__ . '/../credentials.php';
+			require_once __DIR__ . '/Credentials.php'; Credentials::load();
 			$remoteDir = $remoteDir ?? SSH_REMOTE_DIR;
 			$sshFlags = $allocateTty ? '-t' : '';
 			$full = sprintf(
@@ -44,7 +44,7 @@ class Ssh
 	 */
 	public static function scpGet(string $remotePath, string $localPath): int
 	{
-		require_once __DIR__ . '/../credentials.php';
+		require_once __DIR__ . '/Credentials.php'; Credentials::load();
 		$scp = sprintf(
 			'scp %s:%s %s',
 			SSH_ALIAS,

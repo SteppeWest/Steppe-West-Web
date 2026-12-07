@@ -1,5 +1,5 @@
 <?php
-// sw_manager/lib/Options.php
+// p2_manager/lib/Options.php
 
 class Options
 {

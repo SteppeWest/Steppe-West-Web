@@ -1,7 +1,7 @@
 #!/usr/bin/env php
 <?php
-// sw_manager/commands/update.php
+// p2_manager/commands/update.php
 
 require_once __DIR__ . '/../lib/Remote.php';
-$args   = $GLOBALS['sw_args'] ?? [];
+$args   = $GLOBALS['p2y_args'] ?? [];
 $remote = Remote::parseFlag($args);

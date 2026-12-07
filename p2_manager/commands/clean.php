@@ -1,6 +1,6 @@
 #!/usr/bin/env php
 <?php
-// sw_manager/commands/clean.php
+// p2_manager/commands/clean.php
 
 // 1. Load your libraries
 require_once __DIR__ . '/../lib/Console.php';
@@ -8,7 +8,7 @@ require_once __DIR__ . '/../lib/Remote.php';
 require_once __DIR__ . '/../lib/Options.php';
 
 // 2. Grab the arguments passed in
-$args = $GLOBALS['sw_args'] ?? [];
+$args = $GLOBALS['p2y_args'] ?? [];
 
 // 3. Parse flags (order only matters if flags interact)
 $remote = Remote::parseFlag($args);

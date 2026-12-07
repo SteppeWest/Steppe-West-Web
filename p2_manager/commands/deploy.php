@@ -1,11 +1,11 @@
 #!/usr/bin/env php
 <?php
-// sw_manager/commands/deploy.php
+// p2_manager/commands/deploy.php
 
 require_once __DIR__ . '/../lib/Console.php';
 
 // 1) Load credentials *only* when deploying
-require __DIR__ . '/../credentials.php';
+require_once __DIR__ . '/../lib/Credentials.php'; Credentials::load();
 
 // 2) Switch into your project directories
 define('SSH_USER',   SSH_USER);   // from credentials.php

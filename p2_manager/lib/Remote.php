@@ -1,6 +1,6 @@
 #!/usr/bin/env php
 <?php
-// sw_manager/lib/Remote.php
+// p2_manager/lib/Remote.php
 
 class Remote
 {

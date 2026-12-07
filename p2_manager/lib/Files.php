@@ -1,6 +1,6 @@
 #!/usr/bin/env php
 <?php
-// sw_manager/lib/Files.php
+// p2_manager/lib/Files.php
 
 class Files
 {
@@ -18,7 +18,7 @@ class Files
 
 	/**
 	 * Generic filename: <prefix>_<timestamp>_<suffix>.<ext>
-	 * @param string $prefix  e.g. DB_NAME or 'sw'
+	 * @param string $prefix  e.g. DB_NAME or 'p2y'
 	 * @param bool   $remote  true => 'r', false => 'l'
 	 * @param string $ext     extension without leading dot
 	 */
@@ -34,16 +34,16 @@ class Files
 	 */
 	public static function sqlFilename(bool $remote): string
 	{
-		require_once __DIR__ . '/../credentials.php';
+		require_once __DIR__ . '/Credentials.php'; Credentials::load();
 		return self::filename(DB_NAME, $remote, 'sql');
 	}
 
 	/**
-	 * ZIP backup filename: sw_<timestamp>_<suffix>.zip
+	 * ZIP backup filename: p2y_<timestamp>_<suffix>.zip
 	 */
 	public static function zipFilename(bool $remote): string
 	{
-		return self::filename('sw', $remote, 'zip');
+		return self::filename('p2y', $remote, 'zip');
 	}
 
 	/**
@@ -91,7 +91,7 @@ class Files
 	 */
 	public static function sqlRemotePath(bool $remote): string
 	{
-		require_once __DIR__ . '/../credentials.php';
+		require_once __DIR__ . '/Credentials.php'; Credentials::load();
 		return sprintf('~/'.SSH_REMOTE_DIR.'/z_gitignore/data/dumps/%s', self::sqlFilename($remote));
 	}
 
@@ -100,7 +100,7 @@ class Files
 	 */
 	public static function zipRemotePath(bool $remote): string
 	{
-		require_once __DIR__ . '/../credentials.php';
+		require_once __DIR__ . '/Credentials.php'; Credentials::load();
 		return sprintf('~/'.SSH_REMOTE_DIR.'/z_backup/%s', self::zipFilename($remote));
 	}
 }

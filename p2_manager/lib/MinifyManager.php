@@ -222,8 +222,8 @@ class MinifyManager
 
 	private static function minifyWithExternal(string $type, string $contents, string $path): string
 	{
-		$tmpIn = tempnam(sys_get_temp_dir(), 'swm_in_');
-		$tmpOut = tempnam(sys_get_temp_dir(), 'swm_out_');
+		$tmpIn = tempnam(sys_get_temp_dir(), 'p2ym_in_');
+		$tmpOut = tempnam(sys_get_temp_dir(), 'p2ym_out_');
 		if ($tmpIn === false || $tmpOut === false) {
 			throw new RuntimeException('Failed creating temporary files.');
 		}

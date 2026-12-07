@@ -1,15 +1,15 @@
 #!/usr/bin/env php
 <?php
-// sw_manager/commands/backup.php
+// p2_manager/commands/backup.php
 
-require_once __DIR__ . '/../credentials.php';
+require_once __DIR__ . '/../lib/Credentials.php'; Credentials::load();
 require_once __DIR__ . '/../lib/Console.php';
 require_once __DIR__ . '/../lib/Remote.php';
 require_once __DIR__ . '/../lib/Ssh.php';
 require_once __DIR__ . '/../lib/Db.php';
 require_once __DIR__ . '/../lib/Backup.php';
 
-$args   = $GLOBALS['sw_args'] ?? [];
+$args   = $GLOBALS['p2y_args'] ?? [];
 $remote = Remote::parseFlag($args);
 
 // instantiate helper
@@ -29,7 +29,7 @@ if ($remote) {
 	$remoteSql = $backup->sqlRemotePath();
 	$cmd       = sprintf(
 		'php -r %s',
-		var_export("require 'sw_manager/lib/Db.php'; Db::dump('{$remoteSql}');", true)
+		var_export("require 'p2_manager/lib/Db.php'; Db::dump('{$remoteSql}');", true)
 	);
 	$code = Ssh::run($cmd, true, SSH_REMOTE_DIR);
 	if ($code !== 0) {
