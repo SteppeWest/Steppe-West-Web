@@ -129,7 +129,7 @@ $sections = [
 			<div class="col-sm-6">
 				<?= $field(
 					'place_id',
-					Yii::t('p2m/cts', 'Based in'),
+					Yii::t('sw', 'Relevant place'),
 					['' => Yii::t('p2m/cts', 'Not recorded')] + $items['places']
 				) ?>
 			</div>
