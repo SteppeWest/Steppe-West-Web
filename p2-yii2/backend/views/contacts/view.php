@@ -11,13 +11,13 @@
  */
 
 use yii\helpers\Html;
-use backend\assets\ContactsAsset;
+use backend\assets\SwContactsAsset;
 
 /** @var \yii\web\View $this */
 /** @var \p2m\contacts\components\ContactEditor $editor */
 /** @var bool $editing */
 
-ContactsAsset::register($this);
+SwContactsAsset::register($this);
 $contact = $editor->contact;
 $this->title = $contact->isNewRecord
 	? Yii::t('p2m/cts', 'New contact')

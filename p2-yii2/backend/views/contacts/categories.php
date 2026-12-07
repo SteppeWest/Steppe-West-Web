@@ -12,11 +12,11 @@
 
 /** Category validation list; copy with the rest of views/contacts. */
 use yii\helpers\Html;
-use p2m\contacts\assets\ContactsAsset;
+use p2m\contacts\assets\SwContactsAsset;
 use p2m\contacts\components\CategoryEditor;
 
 /** @var p2m\contacts\models\ContactsCategory $model */
-ContactsAsset::register($this);
+SwContactsAsset::register($this);
 $this->title = Yii::t('p2m/cts', 'Categories');
 $this->params['breadcrumbs'][] = ['label' => Yii::t('p2m/cts', 'Contacts'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;

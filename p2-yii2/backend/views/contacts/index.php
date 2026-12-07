@@ -3,9 +3,9 @@ use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\helpers\ArrayHelper;
 use p2m\helpers\BI;
-use backend\assets\ContactsAsset;
+use backend\assets\SwContactsAsset;
 
-ContactsAsset::register($this);
+SwContactsAsset::register($this);
 $this->title = Yii::t('sw', 'Contacts');
 $this->params['breadcrumbs'][] = $this->title;
 $e = static fn ($v) => Html::encode((string)$v);

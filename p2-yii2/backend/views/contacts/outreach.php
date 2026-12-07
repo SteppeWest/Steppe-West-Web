@@ -1,7 +1,7 @@
 <?php
 use yii\helpers\Html;
-use backend\assets\ContactsAsset;
-ContactsAsset::register($this);
+use backend\assets\SwContactsAsset;
+SwContactsAsset::register($this);
 $this->title = Yii::t('sw', 'Edit outreach');
 $this->params['breadcrumbs'][] = ['label' => Yii::t('sw', 'Contacts'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;

@@ -137,6 +137,7 @@ function inlinePatch(string $field, string $value, string $revision, int $id = 1
 }
 foreach (common\models\ContactOutreach::OPTIONS as $field => $options) {
 	foreach (array_keys($options) as $code) {
+		checkUi(common\models\ContactOutreach::colourTone($field, $code) !== 'unset', 'Missing colour for ' . $field . '/' . $code);
 		$saved = common\models\ContactOutreach::findOne(1);
 		$result = inlinePatch($field, (string)$code, backend\controllers\ContactsController::outreachRevision($saved));
 		checkUi(isset($result['revision']), 'Allowed code rejected: ' . $field . '/' . $code);
@@ -150,6 +151,10 @@ foreach (common\models\ContactOutreach::OPTIONS as $field => $options) {
 	inlinePatch($field, '', $revision);
 	checkUi($app->response->statusCode === 409, 'Stale inline patch accepted');
 }
+checkUi(common\models\ContactOutreach::colourTone('also_english', 0) === 'warning', 'No must have an assessed colour');
+checkUi(common\models\ContactOutreach::colourTone('also_english', null) === 'unset', 'Null must remain neutral');
+checkUi(common\models\ContactOutreach::colourTone('content_fit_code', 'High') === 'success', 'Legacy display colour failed');
+checkUi(common\models\ContactOutreach::colourTone('workflow_status_code', 'do_not_contact') === 'danger-strong', 'Suppression colour failed');
 $contact = p2m\contacts\models\ContactsContact::findOne(1);
 $editor = new p2m\contacts\components\ContactEditor($contact);
 $oldRevision = $editor->revision;
