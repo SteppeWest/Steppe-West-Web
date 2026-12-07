@@ -5,7 +5,7 @@ Shared tooling
 --------------
 p2y and p2_manager are shared unchanged between yii_steppewest and
 yii_hostinger. Site/account values belong in .config/credentials.php.
-The safe p2_manager/credentials.example.php and .config/.gitkeep are also shared.
+The safe p2_manager/credentials-examples/ files and .config/.gitkeep are also shared.
 This identity applies to the manager tooling, not the whole application repos.
 
 This layout is not exclusive to Hostinger: it is suitable for hosts that keep
@@ -14,7 +14,7 @@ SSH settings, project paths and hosting features must be verified per host.
 
 Configuration setup (run from the project root)
 ----------------------------------------------
-1. Copy p2_manager/credentials.example.php to p2_manager/credentials.php.
+1. Copy p2_manager/credentials-examples/credentials.php to p2_manager/credentials.php.
 2. Edit p2_manager/credentials.php to suit your own account. Replace every
    placeholder, including the SSH project path and local/remote DB settings.
 3. Restrict the configured file before moving it:
@@ -28,6 +28,17 @@ Configuration setup (run from the project root)
 Both locations of the configured file are ignored by Git. The temporary
 p2_manager/credentials.php is not loaded by the tool: complete the move first.
 All account editing is done in the visible p2_manager directory.
+For Yii database connections, repeat this copy/edit/move workflow with the
+db-dev.php and db-prod.php examples in p2_manager/credentials-examples/.
+Use temporary names outside the examples directory while editing; do not save
+real secrets over tracked examples. Final paths are .config/db-dev.php and
+.config/db-prod.php, both permission 600. Keep .config permission 700.
+The common main-local.php templates load the corresponding private DB array;
+the installed main-local.php uses the environment selected by Yii init.
+The example arrays are not used as fallbacks. Missing private files fail closed.
+Manager DB constants in credentials.php remain separate from these Yii arrays.
+Production deployment must separately provision .config/db-prod.php outside
+public_html. No secret-transfer command has been implemented or run yet.
 The example is NOT loaded automatically. Help works without credentials.
 P2Y_CREDENTIALS_FILE optionally overrides the default; supply a full absolute
 path, since PHP does not expand a literal ~/ in an environment-variable value.
@@ -106,6 +117,9 @@ Site-specific and environment assumptions still to resolve
 
 Verification scope
 ------------------
+Run php p2_manager/tests/check-private-db.php for isolated synthetic tests of
+development/production template and installed config loading, missing/invalid
+private config rejection and prevention of cross-environment fallback.
 Run php p2_manager/tests/check-web-paths.php from the project root to statically
 check development/production entry-script application paths, including installed
 public index scripts. It resolves requires from their intended public locations

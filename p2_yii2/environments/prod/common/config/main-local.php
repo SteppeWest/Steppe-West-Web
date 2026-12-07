@@ -2,17 +2,15 @@
 /**
  * app/common/config/main-local.php
  */
+
+// This file runs either in environments/{dev,prod}/common/config or common/config.
+$projectRoot = basename(dirname(__DIR__, 3)) === 'environments'
+	? dirname(__DIR__, 5)
+	: dirname(__DIR__, 3);
+$loadDatabase = require $projectRoot . '/p2_yii2/common/config/private-db.php';
 return [
 	'components' => [
-		'db' => [
-			'class' => \yii\db\Connection::class,
-			//'class' => 'yii\db\Connection',
-			'dsn' => 'mysql:host=localhost;dbname=u746306670_sw',
-			'username' => 'u746306670_sw',
-			'password' => 'f3BXp3gaQxU9s2xBw7ft789TuEA8Bw6m',
-			'charset' => 'utf8',
-			'tablePrefix' => 'sw_',
-		],
+		'db' => $loadDatabase('prod'),
 		'mailer' => [
 			'class' => \yii\symfonymailer\Mailer::class,
 			'viewPath' => '@common/mail',

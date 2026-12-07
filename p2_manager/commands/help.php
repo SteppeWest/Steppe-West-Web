@@ -9,7 +9,7 @@ Yii project CLI (“p2y”) — available commands:
 
 Work in progress: see p2_manager/STATUS.txt before running mutating commands.
 Configuration: .config/credentials.php (or P2Y_CREDENTIALS_FILE override).
-Setup instructions: p2_manager/STATUS.txt; example: p2_manager/credentials.example.php.
+Setup instructions: p2_manager/STATUS.txt; examples: p2_manager/credentials-examples/.
 
   help             Show this help text
   clean [-r]       Clear runtime files & published assets (local or remote)
