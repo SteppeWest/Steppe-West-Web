@@ -7,7 +7,7 @@ $params = array_merge(
 	require __DIR__ . '/params-local.php'
 );
 
-return [
+$config = [
 	'id' => 'app-console',
 	'basePath' => dirname(__DIR__),
 	'bootstrap' => ['log'],
@@ -44,3 +44,8 @@ return [
 	],
 	'params' => $params,
 ];
+
+return \yii\helpers\ArrayHelper::merge(
+	$config,
+	require __DIR__ . '/../../vendor/p2made/p2y2-contacts/config/console-demo.php'
+);

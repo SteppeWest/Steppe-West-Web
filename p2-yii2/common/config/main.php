@@ -5,6 +5,7 @@
 
 return [
 	'charset' => 'utf-8',
+	'language' => 'en-AU',
 	'aliases' => [
 		'@bower' => '@vendor/bower-asset',
 		'@npm'   => '@vendor/npm-asset',
@@ -82,6 +83,7 @@ return [
 						'sw.backend.demo' => 'sw.backend.demo.php',
 
 						'sw.frontend' => 'sw.frontend.php',
+						'sw.frontend.error' => 'sw.frontend.error.php',
 						'sw.tests' => 'sw.tests.php',
 					],
 				],
@@ -93,6 +95,18 @@ return [
 						'p2m.rbac' => 'p2m.rbac.php',
 						'p2m.rbac.a11y' => 'p2m.rbac.a11y.php',
 					],
+				],
+				'p2m/iso' => [
+					'class' => \yii\i18n\PhpMessageSource::class,
+					'basePath' => '@vendor/p2made/p2y2-iso-tables/i18n',
+					'sourceLanguage' => 'en',
+					'fileMap' => ['p2m/iso' => 'iso.php'],
+				],
+				'p2m/cts' => [
+					'class' => \yii\i18n\PhpMessageSource::class,
+					'basePath' => '@vendor/p2made/p2y2-contacts/i18n',
+					'sourceLanguage' => 'en',
+					'fileMap' => ['p2m/cts' => 'cts.php'],
 				],
 			],
 		],
