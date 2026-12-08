@@ -78,7 +78,7 @@ $groups = [
 					data-contacts-table data-options="<?= $e(Json::encode($options)) ?>">
 					<caption class="visually-hidden"><?= $e(Yii::t('sw', 'Contact directory with outreach details and editing actions.')) ?></caption>
 					<thead><tr>
-						<?php foreach (['Name', 'Lead ID', 'Language', 'Relevant place', 'Categories', 'Outreach status', 'Contact status', 'Actions'] as $label): ?>
+						<?php foreach (['Name', 'Lead ID', 'Language', 'Location', 'Categories', 'Outreach status', 'Contact status', 'Actions'] as $label): ?>
 							<th scope="col"><?= $e(Yii::t('sw', $label)) ?></th>
 						<?php endforeach; ?>
 					</tr></thead>

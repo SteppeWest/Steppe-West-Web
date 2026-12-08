@@ -13,7 +13,8 @@
         async function save(field, value) {
             if (busy || blocked) return false;
             busy = true;
-            const controls = [...scope.querySelectorAll('input, select, button')].filter(el => !el.disabled);
+            const controls = [...scope.querySelectorAll('input, select, button')]
+                .filter(el => el.closest('[data-inline-scope]') === scope && !el.disabled);
             controls.forEach(el => { el.disabled = true; });
             scope.setAttribute('aria-busy', 'true');
             status.textContent = 'Saving…';
@@ -52,7 +53,8 @@
                 if (!blocked) controls.forEach(el => { el.disabled = false; });
             }
         }
-        scope.querySelectorAll('[data-inline-field]').forEach(select => {
+        [...scope.querySelectorAll('[data-inline-field]')]
+            .filter(el => el.closest('[data-inline-scope]') === scope).forEach(select => {
             let previous = select.value;
             const tones = select.dataset.colourTones ? JSON.parse(select.dataset.colourTones) : null;
             const colour = () => {

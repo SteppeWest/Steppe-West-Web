@@ -122,14 +122,14 @@ $sections = [
 				<?= $field(
 					'primary_language_id',
 					Yii::t('p2m/cts',
-					'Primary language'),
+					'Language'),
 					['' => Yii::t('p2m/cts', 'Not recorded')] + $items['languages']
 				) ?>
 			</div>
 			<div class="col-sm-6">
 				<?= $field(
 					'place_id',
-					Yii::t('sw', 'Relevant place'),
+					Yii::t('sw', 'Location'),
 					['' => Yii::t('p2m/cts', 'Not recorded')] + $items['places']
 				) ?>
 			</div>

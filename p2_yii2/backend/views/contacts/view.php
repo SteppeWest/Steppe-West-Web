@@ -61,7 +61,9 @@ $cardParams = compact('editor', 'lookups', 'incoming', 'routes', 'kinds');
 			<?php endif; ?>
 		</div>
 	<?php else: ?>
-		<div class="row g-0 sw-details-panel card flex-row flex-wrap">
+		<div class="row g-0 sw-details-panel card flex-row flex-wrap"
+			data-inline-scope data-revision="<?= Html::encode($editor->revision) ?>"
+			data-url="<?= Html::encode(\yii\helpers\Url::to(['inline-save', 'id' => $contact->id])) ?>">
 			<!-- Classification spans the full row. -->
 			<div class="col-12 px-4 pt-4 sw-classification-row">
 				<?= $this->render('_classification', compact('editor', 'lookups')) ?>

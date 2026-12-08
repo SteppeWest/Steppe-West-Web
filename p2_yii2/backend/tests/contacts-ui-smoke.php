@@ -50,6 +50,7 @@ ob_start();
 (new m261206_160000_create_contact_outreach_table(['db' => $db]))->safeUp();
 ob_end_clean();
 $db->createCommand()->insert('{{%cts_language}}', ['id' => 1, 'code' => 'eng', 'name' => 'English'])->execute();
+$db->createCommand()->insert('{{%cts_place}}', ['id' => 1, 'name' => 'Location fixture'])->execute();
 $db->createCommand()->insert('{{%cts_category}}', ['id' => 1, 'code' => 'staff', 'name' => 'Staff'])->execute();
 foreach ([1 => 'Outreach fixture', 2 => 'Staff fixture', 3 => 'Inactive fixture'] as $id => $name) {
 	$db->createCommand()->insert('{{%cts_contact}}', ['id' => $id, 'display_name' => $name,
@@ -158,6 +159,19 @@ checkUi(common\models\ContactOutreach::colourTone('workflow_status_code', 'do_no
 $contact = p2m\contacts\models\ContactsContact::findOne(1);
 $editor = new p2m\contacts\components\ContactEditor($contact);
 $oldRevision = $editor->revision;
+foreach (['primary_language_id', 'place_id'] as $field) {
+	$revision = (new p2m\contacts\components\ContactEditor(p2m\contacts\models\ContactsContact::findOne(1)))->revision;
+	$result = inlinePatch($field, '999999', $revision);
+	checkUi($app->response->statusCode === 422, 'Missing lookup accepted');
+	$result = inlinePatch($field, '1', $revision);
+	checkUi(isset($result['revision']) && p2m\contacts\models\ContactsContact::findOne(1)->$field == 1, 'Lookup save failed');
+	inlinePatch($field, '', $revision);
+	checkUi($app->response->statusCode === 409, 'Stale lookup change accepted');
+	$result = inlinePatch($field, '', $result['revision']);
+	checkUi(isset($result['revision']) && p2m\contacts\models\ContactsContact::findOne(1)->$field === null, 'Lookup clear failed');
+}
+$editor = new p2m\contacts\components\ContactEditor(p2m\contacts\models\ContactsContact::findOne(1));
+$oldRevision = $editor->revision;
 $result = inlinePatch('kind', 'person', $oldRevision);
 checkUi(isset($result['revision']) && p2m\contacts\models\ContactsContact::findOne(1)->kind === 'person', 'Kind patch failed');
 checkUi(!$editor->save(['revision' => $oldRevision, 'contact' => ['display_name' => 'Stale overwrite']]), 'Old full editor overwrote inline change');
@@ -185,4 +199,5 @@ catch (yii\web\BadRequestHttpException $expected) {}
 $app->request->enableCsrfValidation = false;
 $html = getPage('view', ['id' => 1]);
 checkUi(str_contains($html, 'role="combobox"') && str_contains($html, 'Contact Details') && str_contains($html, 'Declined'), 'Inline UI missing');
+checkUi(str_contains($html, 'data-inline-field="primary_language_id"') && str_contains($html, 'data-inline-field="place_id"'), 'Inline language/location missing');
 echo "PASS: directory, layouts, escaped values, permissions, POST-only writes, every controlled code, null/zero, protected provenance, audit, kind/category add/remove, duplicate prevention and stale-save rejection.\n";

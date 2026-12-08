@@ -10,9 +10,7 @@ foreach ($lookups['categories'] as $category) {
 	}
 }
 ?>
-<div class="sw-classification d-flex flex-wrap align-items-start gap-2 mb-3"
-	data-inline-scope data-revision="<?= Html::encode($editor->revision) ?>"
-	data-url="<?= Html::encode(\yii\helpers\Url::to(['inline-save', 'id' => $editor->contact->id])) ?>">
+<div class="sw-classification d-flex flex-wrap align-items-start gap-2 mb-3">
 	<?= Html::dropDownList('kind', $editor->contact->kind,
 		['unknown' => Yii::t('sw', 'Kind'), 'person' => Yii::t('sw', 'Person'), 'organisation' => Yii::t('sw', 'Organisation')],
 		['class' => 'form-select sw-kind', 'aria-label' => Yii::t('sw', 'Kind'), 'data-inline-field' => 'kind']) ?>

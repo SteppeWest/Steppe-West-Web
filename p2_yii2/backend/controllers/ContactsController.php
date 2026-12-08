@@ -117,7 +117,7 @@ class ContactsController extends \p2m\contacts\controllers\ContactsController
 			$model->setAttributes($values, false);
 			return $this->asJson(['revision' => self::outreachRevision($model), 'value' => $model->$field]);
 		}
-		if (!in_array($field, ['kind', 'category_add', 'category_remove'], true)) throw new BadRequestHttpException();
+		if (!in_array($field, ['kind', 'primary_language_id', 'place_id', 'category_add', 'category_remove'], true)) throw new BadRequestHttpException();
 		$db = \p2m\contacts\models\ContactsContact::getDb();
 		return $db->transaction(function () use ($db, $id, $input, $field, $fail) {
 			if ($db->driverName === 'mysql') {
@@ -132,6 +132,16 @@ class ContactsController extends \p2m\contacts\controllers\ContactsController
 			if ($field === 'kind') {
 				if (!in_array($input['value'], ['unknown', 'person', 'organisation'], true)) return $fail(422, 'Invalid kind.');
 				$contact->kind = $input['value'];
+			} elseif (in_array($field, ['primary_language_id', 'place_id'], true)) {
+				$value = $input['value'];
+				if ($value !== '' && !ctype_digit($value)) return $fail(422, 'Invalid selection.');
+				$class = $field === 'primary_language_id'
+					? \p2m\contacts\models\ContactsLanguage::class
+					: \p2m\contacts\models\ContactsPlace::class;
+				if ($value !== '' && !$class::find()->where(['id' => $value])->exists()) {
+					return $fail(422, 'The selected value no longer exists.');
+				}
+				$contact->$field = $value === '' ? null : (int)$value;
 			} else {
 				if (!ctype_digit($input['value'])) return $fail(422, 'Invalid category.');
 				$category = \p2m\contacts\models\ContactsCategory::findOne($input['value']);

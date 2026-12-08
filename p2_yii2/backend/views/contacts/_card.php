@@ -47,13 +47,17 @@ foreach ($lookups as $key => $records) {
 		</div>
 		<?php endif ?>
 		<dl class="row mb-0 mt-2">
-			<dt class="col-sm-4 text-muted fw-normal"><?= $e(Yii::t('p2m/cts', 'Primary language')) ?></dt>
+			<dt class="col-sm-4 text-muted fw-normal"><?= Html::label($e(Yii::t('p2m/cts', 'Language')), 'contact-language') ?></dt>
 			<dd class="col-sm-8">
-				<?= $e($maps['languages'][$contact->primary_language_id ?? ''] ?? Yii::t('p2m/cts', 'Not recorded')) ?>
+				<?= Html::dropDownList('primary_language_id', $contact->primary_language_id,
+					['' => Yii::t('p2m/cts', 'Not recorded')] + $maps['languages'],
+					['id' => 'contact-language', 'class' => 'form-select', 'data-inline-field' => 'primary_language_id']) ?>
 			</dd>
-			<dt class="col-sm-4 text-muted fw-normal"><?= $e(Yii::t('sw', 'Relevant place')) ?></dt>
+			<dt class="col-sm-4 text-muted fw-normal"><?= Html::label($e(Yii::t('sw', 'Location')), 'contact-location') ?></dt>
 			<dd class="col-sm-8">
-				<?= $e($maps['places'][$contact->place_id ?? ''] ?? Yii::t('p2m/cts', 'Not recorded')) ?>
+				<?= Html::dropDownList('place_id', $contact->place_id,
+					['' => Yii::t('p2m/cts', 'Not recorded')] + $maps['places'],
+					['id' => 'contact-location', 'class' => 'form-select', 'data-inline-field' => 'place_id']) ?>
 			</dd>
 		</dl>
 		<?php if ($contact->notes): ?>
