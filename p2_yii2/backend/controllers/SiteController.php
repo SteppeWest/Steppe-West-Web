@@ -95,7 +95,13 @@ class SiteController extends SwBaseController
 	public function actionIndex()
 	{
 		$this->layout = 'main';
-		return $this->render('index');
+		return $this->render('index', [
+			'directory' => ContactsController::canAccessDirectory()
+				? ContactsController::directoryData(['routes' => [
+					'index' => '/site/index', 'view' => '/contacts/view',
+					'edit' => '/contacts/edit', 'create' => '/contacts/create', 'save' => '/contacts/save',
+				]]) : null,
+		]);
 	}
 
 	/**

@@ -18,7 +18,7 @@ $action     = Yii::$app->controller->action->id;
 
 $currentRoute = $controller . '/' . $action;
 
-$mkLink = function (string $label, array|string $route, string $icon = null, bool $active = false) {
+$mkLink = function (string $label, array|string $route, ?string $icon = null, bool $active = false) {
 	$iconHtml = $icon ? '<div class="sb-nav-link-icon">' . BI::i($icon) . '</div>' : '';
 	return Html::a(
 		$iconHtml . $label,
@@ -30,7 +30,7 @@ $mkLink = function (string $label, array|string $route, string $icon = null, boo
 	);
 };
 
-$mkToggle = function (string $label, string $targetId, string $icon = null, bool $expanded = false) {
+$mkToggle = function (string $label, string $targetId, ?string $icon = null, bool $expanded = false) {
 	$iconHtml = $icon ? '<div class="sb-nav-link-icon">' . BI::i($icon) . '</div>' : '';
 	return Html::a(
 		$iconHtml
@@ -64,6 +64,7 @@ $addonsOpen  = in_array($controller, ['charts', 'tables'], true);
 				<?= $mkLink(Yii::t('sw', 'Dashboard'), ['/site/index'], 'speedometer2', $controller === 'site' && $action === 'index') ?>
 				<?= $mkLink(Yii::t('p2m/cts', 'Contacts'), ['/contacts/index'], 'person-lines-fill', $controller === 'contacts') ?>
 
+				<?php if (\backend\components\BackendAccess::canAdminister()): ?>
 				<!-- Users -->
 				<div class="sb-sidenav-menu-heading"><?= Yii::t('sw', 'Users') ?></div>
 
@@ -102,6 +103,7 @@ $addonsOpen  = in_array($controller, ['charts', 'tables'], true);
 
 				<?= $mkLink(Yii::t('sw.demo', 'Charts'), '#!', 'bar-chart-line', $controller === 'charts') ?>
 				<?= $mkLink(Yii::t('sw.demo', 'Tables'), '#!', 'table', $controller === 'tables') ?>
+				<?php endif; ?>
 
 			</div>
 		</div>

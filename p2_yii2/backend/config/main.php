@@ -11,6 +11,7 @@ return [
 	'name' => 'Steppe West HQ',
 	'basePath' => dirname(__DIR__),
 	'controllerNamespace' => 'backend\controllers',
+	'as backendAccess' => ['class' => \backend\components\BackendAccess::class],
 	'controllerMap' => [
 		'contacts' => [
 			'class' => \backend\controllers\ContactsController::class,

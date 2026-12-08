@@ -51,6 +51,7 @@ $gravatarEmail = $user->profile->gravatar_email ?? null;
 				]) ?>
 			</li>
 			<li><hr class="dropdown-divider"></li>
+			<?php if (\backend\components\BackendAccess::canAdminister()): ?>
 			<li>
 				<?= Html::a(
 					BI::i('person') . ' ' . Yii::t('sw', 'Profile'),
@@ -79,6 +80,7 @@ $gravatarEmail = $user->profile->gravatar_email ?? null;
 				</a>
 			</li>
 			<li><hr class="dropdown-divider"></li>
+			<?php endif; ?>
 			<li>
 				<?php
 					echo Html::beginForm(['/user/security/logout'], 'post', [

@@ -36,45 +36,63 @@ class ContactsController extends \p2m\contacts\controllers\ContactsController
 	public function render($view, $params = [])
 	{
 		if ($view === 'index') {
-			$all = $params['contacts'];
-			$outreach = ContactOutreach::find()->indexBy('contact_id')->all();
-			$filters = [];
-			foreach (['group', 'language', 'category'] as $key) {
-				$value = $this->request->get($key, '');
-				if (!is_string($value)) throw new BadRequestHttpException();
-				$filters[$key] = $value;
-			}
-			if (!in_array($filters['group'], ['', 'outreach', 'staff', 'inactive'], true)) {
-				throw new BadRequestHttpException();
-			}
-			foreach (['language', 'category'] as $key) {
-				if ($filters[$key] !== '' && !ctype_digit($filters[$key])) throw new BadRequestHttpException();
-			}
-			$isStaff = static function ($contact): bool {
-				foreach ($contact->categories as $category) if ($category->code === 'staff') return true;
-				return false;
-			};
-			$params['directoryStats'] = [
-				'total' => count($all),
-				'outreach' => count(array_filter($all, fn ($c) => isset($outreach[$c->id]))),
-				'staff' => count(array_filter($all, $isStaff)),
-				'inactive' => count(array_filter($all, fn ($c) => !$c->is_active)),
-			];
-			$params['contacts'] = array_values(array_filter($all, static function ($contact) use ($filters, $outreach, $isStaff) {
-				if ($filters['group'] === 'outreach' && !isset($outreach[$contact->id])) return false;
-				if ($filters['group'] === 'staff' && !$isStaff($contact)) return false;
-				if ($filters['group'] === 'inactive' && $contact->is_active) return false;
-				if ($filters['language'] !== '' && $contact->primary_language_id != $filters['language']) return false;
-				if ($filters['category'] !== '' && !array_filter($contact->categories, fn ($c) => $c->id == $filters['category'])) return false;
-				return true;
-			}));
-			$params['outreachByContact'] = $outreach;
-			$params['directoryFilters'] = $filters;
+			$params = self::directoryData($params);
 		} elseif ($view === 'view') {
 			$contact = $params['editor']->contact;
 			$params['outreach'] = $contact->isNewRecord ? null : ContactOutreach::findOne($contact->id);
 		}
 		return parent::render($view, $params);
+	}
+
+	/** Shared directory data for the Contacts page and Dashboard. */
+	public static function directoryData(array $params = []): array
+	{
+		$params['contacts'] ??= \p2m\contacts\models\ContactsContact::find()
+			->with(['primaryLanguage', 'place', 'categories'])
+			->orderBy(['display_name' => SORT_ASC, 'id' => SORT_ASC])->all();
+		$params['lookups'] ??= [
+			'languages' => \p2m\contacts\models\ContactsLanguage::find()->orderBy(['name' => SORT_ASC])->all(),
+			'categories' => \p2m\contacts\models\ContactsCategory::find()->orderBy(['name' => SORT_ASC])->all(),
+		];
+		$params['routes'] ??= array_combine(
+			['index', 'view', 'edit', 'create', 'save'],
+			['/contacts/index', '/contacts/view', '/contacts/edit', '/contacts/create', '/contacts/save']
+		);
+		$all = $params['contacts'];
+		$outreach = ContactOutreach::find()->indexBy('contact_id')->all();
+		$filters = [];
+		foreach (['group', 'language', 'category'] as $key) {
+			$value = Yii::$app->request->get($key, '');
+			if (!is_string($value)) throw new BadRequestHttpException();
+			$filters[$key] = $value;
+		}
+		if (!in_array($filters['group'], ['', 'outreach', 'staff', 'inactive'], true)) {
+			throw new BadRequestHttpException();
+		}
+		foreach (['language', 'category'] as $key) {
+			if ($filters[$key] !== '' && !ctype_digit($filters[$key])) throw new BadRequestHttpException();
+		}
+		$isStaff = static function ($contact): bool {
+			foreach ($contact->categories as $category) if ($category->code === 'staff') return true;
+			return false;
+		};
+		$params['directoryStats'] = [
+			'total' => count($all),
+			'outreach' => count(array_filter($all, fn ($c) => isset($outreach[$c->id]))),
+			'staff' => count(array_filter($all, $isStaff)),
+			'inactive' => count(array_filter($all, fn ($c) => !$c->is_active)),
+		];
+		$params['contacts'] = array_values(array_filter($all, static function ($contact) use ($filters, $outreach, $isStaff) {
+			if ($filters['group'] === 'outreach' && !isset($outreach[$contact->id])) return false;
+			if ($filters['group'] === 'staff' && !$isStaff($contact)) return false;
+			if ($filters['group'] === 'inactive' && $contact->is_active) return false;
+			if ($filters['language'] !== '' && $contact->primary_language_id != $filters['language']) return false;
+			if ($filters['category'] !== '' && !array_filter($contact->categories, fn ($c) => $c->id == $filters['category'])) return false;
+			return true;
+		}));
+		$params['outreachByContact'] = $outreach;
+		$params['directoryFilters'] = $filters;
+		return $params;
 	}
 
 	public static function outreachRevision(ContactOutreach $model): string
@@ -198,12 +216,17 @@ class ContactsController extends \p2m\contacts\controllers\ContactsController
 		return $this->render('outreach', ['outreach' => $model, 'revision' => $revision]);
 	}
 
-	protected function canManageContacts(): bool
+	public static function canAccessDirectory(): bool
 	{
 		$user = Yii::$app->user;
 		return !$user->isGuest && (
 			($user->identity instanceof User && $user->identity->isAdmin)
 			|| $user->can('manageContacts')
 		);
+	}
+
+	protected function canManageContacts(): bool
+	{
+		return self::canAccessDirectory();
 	}
 }
