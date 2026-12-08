@@ -4,13 +4,18 @@
 !*/
 !**/.gitkeep
 
-/sw
+# Project-specific secrets; the reusable p2y launcher belongs in Git.
 /sw_manager/credentials.php
+/p2_manager/credentials.php
 
-# yii console commands (now in /p2-yii2)
-/p2-yii2/yii
-/p2-yii2/yii_test
-/p2-yii2/yii_test.bat
+# Private per-project configuration; retain the folder and safe example.
+/.config/*
+!/.config/.gitkeep
+
+# yii console commands (now in /p2_yii2)
+/p2_yii2/yii
+/p2_yii2/yii_test
+/p2_yii2/yii_test.bat
 
 # Mac DS_Store Files
 .DS_Store
@@ -18,14 +23,14 @@
 # Windows thumbnail cache
 Thumbs.db
 
-# Composer itself is not needed (in /p2-yii2)
-/p2-yii2/composer.phar
-/p2-yii2/composer.lock
+# Composer itself is not needed (in /p2_yii2)
+/p2_yii2/composer.phar
+/p2_yii2/composer.lock
 
-# PHPUnit itself is not needed (in /p2-yii2)
-/p2-yii2/phpunit.phar
-# Local PHPUnit config (in /p2-yii2)
-/p2-yii2/phpunit.xml
+# PHPUnit itself is not needed (in /p2_yii2)
+/p2_yii2/phpunit.phar
+# Local PHPUnit config (in /p2_yii2)
+/p2_yii2/phpunit.xml
 
 # Ignore z_gitignore folders at any level
 z_gitignore/

@@ -1,0 +1,162 @@
+p2y / p2_manager: configuration and implementation status
+=======================================================
+
+Shared tooling
+--------------
+p2y and p2_manager are shared unchanged between yii_steppewest and
+yii_hostinger. Site/account values belong in .config/credentials.php.
+The safe p2_manager/credentials-examples/ files and .config/.gitkeep are also shared.
+This identity applies to the manager tooling, not the whole application repos.
+
+This layout is not exclusive to Hostinger: it is suitable for hosts that keep
+private application files beside a separate public_html document root. Actual
+SSH settings, project paths and hosting features must be verified per host.
+
+Configuration setup (run from the project root)
+----------------------------------------------
+1. Copy p2_manager/credentials-examples/credentials.php to p2_manager/credentials.php.
+2. Edit p2_manager/credentials.php to suit your own account. Replace every
+   placeholder, including the SSH project path and local/remote DB settings.
+3. Restrict the configured file before moving it:
+     chmod 600 p2_manager/credentials.php
+4. Prepare the private directory if needed:
+     mkdir -p .config
+     chmod 700 .config
+5. Move p2_manager/credentials.php to .config/credentials.php. If a configured
+   file already exists there, stop and review it; do not overwrite it blindly.
+
+Both locations of the configured file are ignored by Git. The temporary
+p2_manager/credentials.php is not loaded by the tool: complete the move first.
+All account editing is done in the visible p2_manager directory.
+For Yii database connections, repeat this copy/edit/move workflow with the
+db-dev.php and db-prod.php examples in p2_manager/credentials-examples/.
+Use temporary names outside the examples directory while editing; do not save
+real secrets over tracked examples. Final paths are .config/db-dev.php and
+.config/db-prod.php, both permission 600. Keep .config permission 700.
+The common main-local.php templates load the corresponding private DB array;
+the installed main-local.php uses the environment selected by Yii init.
+The example arrays are not used as fallbacks. Missing private files fail closed.
+Manager DB constants in credentials.php remain separate from these Yii arrays.
+Production deployment must separately provision .config/db-prod.php outside
+public_html. No secret-transfer command has been implemented or run yet.
+The example is NOT loaded automatically. Help works without credentials.
+P2Y_CREDENTIALS_FILE optionally overrides the default; supply a full absolute
+path, since PHP does not expand a literal ~/ in an environment-variable value.
+An explicitly selected missing file never falls back to another site's file.
+
+Keep .config outside public_html. Directory permissions: 700; credentials: 600.
+Git ignores private .config contents, retaining only .gitkeep in that directory.
+Ignore rules do not protect files already tracked or deliberately force-added.
+Do not copy real credentials from a live site into the template repository.
+Configure local and remote copies separately: database settings may differ.
+Do not place a private SSH key or password in the example. SSH_ALIAS uses the
+account's ~/.ssh/config and normal SSH key authentication/host-key checking.
+
+Rename completed
+----------------
+The launcher, manager paths, CLI argument global, help text, temporary-file
+prefixes and ZIP filename prefixes now use p2y / p2_manager instead of sw.
+The remote backup PHP require path was renamed too. The original untracked
+credentials were relocated rather than copied into either repository's Git.
+
+Existing progress and blockers (not production-ready deployment)
+---------------------------------------------------------------
+* help: works; command names are validated before locating command scripts.
+* minify: substantial local implementation for PHP view pairs and static CSS/JS
+  pairs. It scans p2_yii2/static, not backend/assets/lib. Its timestamp-driven
+  source/working-file direction and PHP/HTML whitespace transformations need
+  careful review before use; it can overwrite files. External minifiers needed.
+* init: wraps the unmodified Yii initializer in p2_yii2/, then moves only web
+  files it reports generating/overwriting or confirming unchanged. Existing
+  public entries may be replaced, with prior differing copies preserved under
+  .config/init-backups/. Existing .htaccess and favicon.ico are always kept.
+  Shared environments/yii.htaccess and environments/favicon.ico fill missing
+  files at public_html/ and public_html/sub_backend/. No public-directory wipe.
+  Hidden/nested web files are supported; OS .DS_Store files are not published.
+* clean: local runtime cleanup exists, but -r and --dry-run are parsed and then
+  ignored. Do NOT rely on either flag. It does not clean published web assets.
+  The recursive helper also needs symlink/path containment safeguards.
+* compose: runs local composer update; -r is parsed but ignored. A reproducible
+  production deployment should install a reviewed committed lockfile, not update
+  dependencies. Repository ignore rules currently omit p2_yii2/composer.lock.
+* backup: DB dump, ZIP and transfer pieces exist, but require repair/testing.
+  Files and Backup disagree about storage paths/timestamp ownership; ZIP SQL
+  input paths are inconsistent. scpGet returns zero for success, while callers
+  test it as truthy. Several failures are unchecked; completion can be misleading.
+  The remote inline Db::dump call does not propagate its exit status. Remote
+  working-directory/tilde escaping and directory creation also need repair.
+* Ssh::run: SSH alias and remote directory are quoted, with SSH_PORT validated
+  and passed explicitly when configured. Spaces/percent signs are tested with
+  mocked SSH. The live host and SSH authentication have not been tested.
+* Db::dump: uses MYSQL_PWD rather than a command-line password, but host/user/name
+  shell arguments still need quoting. The manager credentials are independent of
+  Yii's own environment config; they must not silently target the wrong database.
+* deploy: unfinished rsync skeleton with /path/on/server placeholder, redundant
+  constant definitions and undefined interpolated variables. It only transfers
+  public_html, omitting the application. --delete can remove remote-only uploads.
+  Do not run. Needs a safe full-site plan, exclusions, dry run and rollback design.
+* update, dbsync, compress, expand: placeholders; no useful implementation yet.
+* help.patch.txt: historical notes already incorporated, not an executable task.
+
+Site-specific and environment assumptions still to resolve
+---------------------------------------------------------
+* SSH alias/account/host/port/domain path and DB values were Steppe West-specific;
+  these now belong solely in the ignored per-project configuration file.
+* Backup.php and Files.php still hardcode Australia/Brisbane for timestamps.
+  Shared across both copies, but a personal/environment default, not universal.
+* Homebrew and /usr/local executable paths assume a macOS/local tool setup.
+* p2_yii2, public_html, z_gitignore and backup directories are layout conventions,
+  not Steppe West branding. Future overrides must be configuration, not forks.
+* init hardcodes public_html/sub_backend. The existing yii_hostinger p2init and
+  ignore rules refer to sub_admin. Resolve that before using the legacy p2init.
+  The legacy p2init has not been changed or run by this generalisation.
+* Steppe West's release branch is steppe; no branch/repository/deploy-key policy
+  or merge-triggered deployment is implemented in this manager yet.
+* Host-specific Git integration (for example Hostinger hPanel), repository
+  placement above public_html, deploy hooks, Composer, migrations, permissions,
+  environment secrets, uploads, rollback and backup verification remain
+  design/implementation work. No host-provider API is built into the manager.
+
+Verification scope
+------------------
+Init usage (from the project root):
+  ./p2y init --dry-run
+  ./p2y init
+  ./p2y init --overwrite=n
+  ./p2y init --env=Production --dry-run
+  ./p2y init --remote --dry-run
+  ./p2y init --remote
+The short SSH switch is -r. Local default is Development; SSH default is
+Production. --env overrides that choice. Without --overwrite, Yii's overwrite
+prompts remain interactive. --overwrite=y or n is passed to Yii, not to the
+protected-resource copying step. Stock Yii init still controls its normal
+config generation, cookie keys, permissions and environment-file handling.
+The wrapper neither edits nor replaces the Yii initializer.
+
+Local --dry-run inspects templates and lists planned operations without running
+Yii or creating files/changing keys/permissions. Remote --dry-run prints the
+SSH invocation only: it does not connect or claim to inspect remote state.
+Applied remote init requires the current shared p2y/p2_manager already on the
+host and SSH_ALIAS/SSH_REMOTE_DIR configured locally. It runs the remote p2y
+wrapper there; it does not deploy code or transfer private DB settings.
+Provision .config/db-prod.php separately before trying to use the site.
+Stale public files absent from the selected environment are not auto-deleted;
+review old development index-test.php files before exposing a production site.
+
+Run php p2_manager/tests/check-init.php for temporary filesystem fixtures and a
+temporary project using the actual stock Yii initializer. SSH is mocked, never
+connected. Tests cover cwd/environment, child failure, dry-run, selective moves,
+backups, hidden files, custom resources, uploads, and unsafe symlink rejection.
+Run php p2_manager/tests/check-private-db.php for isolated synthetic tests of
+development/production template and installed config loading, missing/invalid
+private config rejection and prevention of cross-environment fallback.
+Run php p2_manager/tests/check-web-paths.php from the project root to statically
+check development/production entry-script application paths, including installed
+public index scripts. It resolves requires from their intended public locations
+without executing Yii or contacting a database. This does not replace dependency,
+runtime configuration, permissions or HTTP smoke tests after deployment.
+
+Rename/config checks use syntax lint, help/invalid-command invocations, synthetic
+config files, byte comparisons and Git ignore checks. Init tests run only in
+temporary fixtures. No real-project initializer, deployment, SSH connection,
+database dump/import, cleanup or minification has been executed.
