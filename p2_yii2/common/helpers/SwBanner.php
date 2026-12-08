@@ -138,6 +138,10 @@ final class SwBanner extends P2AssetFactory
 		return "{$format}/sw-{$name}-{$width}.{$format}";
 	}
 
+	/**
+	 * Use ['dark' => true] for artwork intended for a dark background.
+	 * This option is also supported by svg() for versions 1 and 2.
+	 */
 	public static function banner(array $options = []): P2Image
 	{
 		return static::svg(1, 3, $options);
@@ -179,6 +183,17 @@ final class SwBanner extends P2AssetFactory
 		$config = static::$banners[$version];
 		$sizeData = $config['sizes'][$size] ?? $config['sizes'][3];
 		$name = $config['name'];
+
+		// Dark artwork is currently available only as SVG for banners 1 and 2.
+		$dark = (bool) ($options['dark'] ?? false);
+		unset($options['dark']);
+
+		if ($dark) {
+			if (!in_array($version, [1, 2], true) || ($options['format'] ?? 'svg') !== 'svg') {
+				throw new \InvalidArgumentException('Dark banners are available only as SVG for versions 1 and 2.');
+			}
+			$name .= '-dark';
+		}
 
 		$options = array_merge(
 			[

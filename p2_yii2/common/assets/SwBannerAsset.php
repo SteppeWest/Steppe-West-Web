@@ -20,6 +20,10 @@
  *
  * or specify as a dependency with...
  *    'common\assets\SwBannerAsset',
+ *
+ * Includes default and dark-background SVG artwork styles.
+ * Select dark artwork with SwBanner::b(['dark' => true]) or
+ * SwBanner::svg(2, 6, ['dark' => true]); no separate asset is required.
  */
 
 namespace common\assets;

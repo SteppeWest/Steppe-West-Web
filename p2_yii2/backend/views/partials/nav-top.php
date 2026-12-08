@@ -25,7 +25,7 @@ $searchAriaLabel   = Yii::t('sw', 'Search');
 	<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
 		<!-- Navbar Brand-->
 		<a class="navbar-brand ps-3" href="<?= Url::to(['/site/index']) ?>" aria-label="<?= Yii::$app->name ?>">
-			<?= SwBanner::b()->s(6) ?>
+			<?= SwBanner::b(['dark' => true])->s(6) ?>
 		</a>
 		<!-- Sidebar Toggle-->
 		<button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0"
