@@ -8,6 +8,12 @@
  * @license MIT
  */
 
+/**
+ * @class \common\components\SwSocialGroup
+ *
+ * use common\components\SwSocialGroup;
+ */
+
 namespace common\components;
 
 use yii\bootstrap5\Html;

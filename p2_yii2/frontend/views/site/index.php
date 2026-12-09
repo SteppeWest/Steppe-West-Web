@@ -2,7 +2,8 @@
 
 /** @var yii\web\View $this */
 
-use frontend\common\SwBanner;
+use common\assets\SwBannerAsset;
+use common\helpers\SwBanner;
 use frontend\helpers\SwSocials;
 
 // _BANNER_1
