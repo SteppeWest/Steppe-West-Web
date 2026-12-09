@@ -13,7 +13,6 @@
 /** @var string $message */
 /** @var Exception $exception */
 
-use Yii;
 use yii\bootstrap5\Html;
 
 use frontend\helpers\SwSocials;

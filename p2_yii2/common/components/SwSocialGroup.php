@@ -57,7 +57,7 @@ class SwSocialGroup extends SwSocialShared
 		return Html::tag('nav', $content, [
 			'class' => [
 				'sw-social',
-				'sw-social-' . $this->name,
+				'sw-social-group',
 			],
 		]);
 	}
