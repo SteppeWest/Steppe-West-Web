@@ -11,7 +11,7 @@ use common\helpers\SwBanner;
 	<div class="justify-content-center row mt-3">
 		<div class="col-lg-8">
 			<p id="contact-details">
-				Email: <a href="mailto:pedro@steppewest.com">pedro@steppewest.com</a><br>
+				<?= Html::encode(Yii::t('app', 'Email:')) ?> <a href="mailto:pedro@steppewest.com">pedro@steppewest.com</a><br>
 				WhatsApp, Telegram, Viber, Signal: <a class="text-nowrap" href="tel:+61400473376">+61 400 473 376</a>
 			</p>
 		</div>

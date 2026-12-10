@@ -63,6 +63,12 @@ return [
 		],
 		'i18n' => [
 			'translations' => [
+				'app' => [
+					'class' => \yii\i18n\PhpMessageSource::class,
+					'basePath' => '@common/i18n/messages',
+					'sourceLanguage' => 'en',
+					'fileMap' => ['app' => 'app.php'],
+				],
 				'sw*' => [
 					'class' => \yii\i18n\PhpMessageSource::class,
 					'basePath' => '@common/i18n/messages',
