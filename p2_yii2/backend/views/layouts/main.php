@@ -11,8 +11,24 @@
 use yii\bootstrap5\Html;
 use common\assets\SwMetaAsset;
 use p2m\admin\assets\P2SBAdminAsset;
+use yii\web\View;
 
 $this->params['themeAssetUrl'] = P2SBAdminAsset::register($this)->baseUrl;
+
+// SB Admin saves this preference on toggle, but does not restore it by default.
+// Apply it before rendering the navigation to avoid an expanded-sidebar flash.
+$this->registerJs(<<<'JS'
+(() => {
+    try {
+        const saved = window.localStorage.getItem('sb|sidebar-toggle');
+        if (saved === 'true' || saved === 'false') {
+            document.body.classList.toggle('sb-sidenav-toggled', saved === 'true');
+        }
+    } catch (_) {
+        // Storage may be disabled; keep the theme's normal toggle behaviour.
+    }
+})();
+JS, View::POS_BEGIN, 'sw-sidebar-state');
 
 /** @var \yii\web\View $this */
 /** @var string $content */

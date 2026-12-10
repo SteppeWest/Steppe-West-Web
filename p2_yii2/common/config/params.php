@@ -298,7 +298,7 @@ return [
 	],
 	'swDefaultLanguage' => 'en',
 	'swUiLanguages' => [
-		'ru', 'kk', 'ky', 'tg', 'uz'
+		'en', 'ru', 'kk', 'ky', 'tg', 'uz'
 	],
 
 	/**
