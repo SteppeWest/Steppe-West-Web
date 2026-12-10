@@ -11,7 +11,7 @@ use yii\bootstrap5\BootstrapAsset;
  */
 class AppAsset extends AssetBundle
 {
-	public $sourcePath = '@static/frontend';
+	public $sourcePath = '@frontend/assets/lib/main';
 	//public $basePath = '@webroot';
 	//public $baseUrl = '@web';
 

@@ -1,48 +1,32 @@
 <?php
-/**
- * frontend/services/SwLanguageService.php
- *
- * @author Pedro Plowman
- * @copyright Copyright (c) 2024 Steppe West
- * @link https://steppewest.com/
- * @license MIT
- */
-
-/**
- * Use this class with...
- *
- * use frontend\services\SwLanguageService;
- */
-
 namespace frontend\services;
-
-use Yii;
 use frontend\models\SwLanguage;
 
 class SwLanguageService
 {
-	function resolveRequestedLanguage(?string $segment): array
-	{
-		return;
-	}
+    public function getDefaultLanguageCode(): string
+    {
+        return \Yii::$app->params['swDefaultLanguage'] ?? 'en';
+    }
 
-	function isLegacyCode(string $segment): bool
-	{
-		return;
-	}
+    public function findActiveLanguageByCode(string $code): ?SwLanguage
+    {
+        return SwLanguage::find()->where(['is_active' => 1, 'code' => strtolower($code)])->one();
+    }
 
-	function mapLegacyCode(string $legacyCode): ?string
-	{
-		return;
-	}
+    public function mapLegacyCode(string $code): ?string
+    {
+        return SwLanguage::find()->select('code')->where(['is_active' => 1])
+            ->andWhere('LOWER([[legacy_code]]) = :code', [':code' => strtolower($code)])->scalar() ?: null;
+    }
 
-	function getDefaultLanguageCode(): string
-	{
-		return;
-	}
-
-	function findActiveLanguageByCode(string $code): ?SwLanguage
-	{
-		return;
-	}
+    public function resolveRequestedLanguage(?string $segment): array
+    {
+        $code = $segment ?? $this->getDefaultLanguageCode();
+        $language = $this->findActiveLanguageByCode($code);
+        if ($language === null && ($mapped = $this->mapLegacyCode($code)) !== null) {
+            $language = $this->findActiveLanguageByCode($mapped);
+        }
+        return [$language, $language !== null && $segment !== null && $segment !== $language->code];
+    }
 }

@@ -17,11 +17,9 @@ use yii\bootstrap5\Nav;
 use yii\bootstrap5\NavBar;
 
 use common\widgets\Alert;
-use frontend\assets\AppAsset;
 
 use frontend\helpers\SwMeta;
 
-AppAsset::register($this);
 
 $this->beginPage();
 

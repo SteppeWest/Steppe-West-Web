@@ -1,43 +1,27 @@
 <?php
-/**
- * @frontend/views/letter/layouts/main.php
- *
- * @author Pedro Plowman
- * @copyright Copyright (c) 2024 Steppe West
- * @link https://steppewest.com/
- * @license MIT
- */
-
-use common\widgets\Alert;
-use yii\bootstrap5\Html;
-use yii\bootstrap5\Nav;
-use yii\bootstrap5\NavBar;
-
-/** @var \yii\web\View $this */
-/** @var string $content */
-/** @var frontend\assets\SwLetterAsset $asset */
-
-/**
-// Store variables in $this->params to make them available in partials
-$this->params['slug'] = $slug;
-$this->params['lc'] = $lc;
-$this->params['page'] = $page;
-$this->params['lang'] = $lang;
-$this->params['asset'] = $asset;
- */
+use yii\helpers\Html;
+$meta = \common\assets\SwMetaAsset::register($this);
+foreach ($meta->browserLinks() as $link) $this->registerLinkTag($link);
+foreach ($meta->browserMeta() as $item) $this->registerMetaTag($item);
+$this->registerMetaTag(['property' => 'og:title', 'content' => $this->title]);
+$this->registerMetaTag(['property' => 'og:image', 'content' => Yii::$app->request->hostInfo . $meta->browserImages()[0]]);
+$this->beginPage();
 ?>
-<?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>" class="h-100">
+<html lang="<?= Html::encode(Yii::$app->language) ?>">
 <head>
-	<?= $this->render('@app/modules/letter/layouts/head.php') ?>
+	<meta charset="<?= Yii::$app->charset ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<?= Html::csrfMetaTags() ?>
+	<title><?= Html::encode($this->title) ?></title>
+	<?php $this->head() ?>
 </head>
 <body>
-	<?= $this->beginBody() ?>
-	<?= $this->render('@app/modules/letter/layouts/header.php') ?>
-	<?= $content ?>
-	<?= $this->render('@app/modules/letter/layouts/footer.php') ?>
-	<?= $this->endBody() ?>
+<?php $this->beginBody() ?>
+<?= $this->render('header') ?>
+<?= $content ?>
+<?= $this->render('footer') ?>
+<?php $this->endBody() ?>
 </body>
 </html>
-<?php $this->endPage(); ?>
+<?php $this->endPage() ?>

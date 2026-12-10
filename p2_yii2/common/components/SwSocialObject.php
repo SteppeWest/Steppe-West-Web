@@ -16,6 +16,15 @@ use common\helpers\SwSocialsFactory;
 
 class SwSocialObject extends SwSocialShared
 {
+	protected bool $buttons = false;
+
+	/** Render icon-only links as consistent circular Bootstrap buttons. */
+	public function buttons(bool $buttons = true): static
+	{
+		$this->buttons = $buttons;
+		return $this;
+	}
+
 	protected string $name;
 	protected string $label;
 	protected string $url;
@@ -48,7 +57,7 @@ class SwSocialObject extends SwSocialShared
 		{
 			$icon = BI::i($this->icon);
 
-			if ($this->size !== null) {
+			if ($this->size !== null && !$this->buttons) {
 				$icon->size($this->size);
 			}
 
@@ -73,7 +82,13 @@ class SwSocialObject extends SwSocialShared
 					'sw-social',
 					'sw-social-' . $this->name,
 					'sw-social-type-' . $this->type,
+					$this->buttons && $this->type === SwSocialsFactory::ICON_ONLY
+						? 'btn btn-secondary rounded-circle d-inline-flex align-items-center justify-content-center p-0'
+						: '',
 				],
+				'style' => $this->buttons && $this->type === SwSocialsFactory::ICON_ONLY
+					? 'width:2.25rem;height:2.25rem;font-size:1rem;flex:0 0 auto'
+					: null,
 				'target' => '_blank',
 				'rel' => 'noopener noreferrer',
 				'aria-label' => $this->label,

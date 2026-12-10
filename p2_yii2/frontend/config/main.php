@@ -25,7 +25,7 @@ return [
 		'urlManager' => [
 			'rules' => [
 				'' => 'site/index',
-				'<slug:[A-Za-z0-9\-]+>/<lc:[A-Za-z]{2}>' => 'site/index',
+				'<slug:[A-Za-z0-9\-]+>/<lc:[A-Za-z]{2,3}>' => 'site/index',
 				'<slug:[A-Za-z0-9\-]+>' => 'site/index',
 				'<lc:[A-Za-z]{2}>' => 'site/index',
 			],
@@ -69,14 +69,6 @@ return [
 			],
 		],
 		 */
-	],
-	'modules' => [
-		'letter' => [
-			'class' => 'frontend\modules\LetterModule',
-		],
-		'links' => [
-			'class' => 'frontend\modules\LinksModule',
-		],
 	],
 	'params' => $params,
 ];
