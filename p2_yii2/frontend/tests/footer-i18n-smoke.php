@@ -47,7 +47,7 @@ foreach ($regions as $code => $region) {
         $check(Yii::t('app', $keys[0]) === $catalogue[$keys[0]], "$locale FAQ translation/fallback failed");
         $html = $app->view->renderFile($root . '/frontend/views/letter/layouts/footer.php');
         $check(str_contains($html, yii\helpers\Html::encode($catalogue[$keys[2]])), "$locale footer not translated");
-        $check(str_contains($html, '2024') && !str_contains($html, '{year}'), "$locale year interpolation failed");
+        $check(str_contains($html, date('Y')) && !str_contains($html, '{year}'), "$locale current-year interpolation failed");
         $check(!str_contains($html, '{gubbiGubbi}') && !str_contains($html, '{kabiKabi}'), "$locale links not interpolated");
         $check(substr_count($html, '<a ') === 2 && substr_count($html, 'rel="noopener noreferrer"') === 2, "$locale safe links missing");
     }
@@ -55,7 +55,7 @@ foreach ($regions as $code => $region) {
 $app->language = 'en-AU';
 $check(Yii::t('app', $keys[0]) === $keys[0], 'English fallback failed');
 $english = $app->view->renderFile($root . '/frontend/views/letter/layouts/footer.php');
-$check(str_contains($english, 'Copyright © Steppe West 2024.'), 'English footer failed');
+$check(str_contains($english, 'Copyright © Steppe West ' . date('Y') . '.'), 'English footer/current year failed');
 $app->i18n->translations['app'] = new class extends yii\i18n\MessageSource {
     public $forceTranslation = true;
     protected function loadMessages($category, $language) {
@@ -68,4 +68,4 @@ $escaped = $app->view->renderFile($root . '/frontend/views/letter/layouts/footer
 $check(!str_contains($escaped, '<script>') && str_contains($escaped, '&lt;script&gt;'), 'Translated prose was not escaped');
 $check(substr_count($escaped, '<a ') === 2, 'Escaping destroyed controlled links');
 restore_error_handler();
-echo "PASS: nine catalogues, regional fallback, FAQ/footer translations, placeholders, English, preserved year and safe HTML. No database used.\n";
+echo "PASS: nine catalogues, regional fallback, FAQ/footer translations, placeholders, English, current year and safe HTML. No database used.\n";

@@ -20,6 +20,6 @@ $acknowledgement = strtr(
         <p class="m-0 text-center text-white"><?= $acknowledgement ?></p>
         <p class="m-0 text-center text-white"><?= Html::encode(Yii::t('app', 'Steppe West is, and always will be, a not-for-profit enterprise.')) ?></p>
         <p class="m-0 text-center text-white"><?= Html::encode(Yii::t('app', 'Steppe West stands with 🇺🇦 Ukraine and 🇵🇸 Palestine.')) ?></p>
-        <p class="m-0 text-center text-white"><?= Html::encode(Yii::t('app', 'Copyright © Steppe West {year}.', ['year' => '2024'])) ?></p>
+        <p class="m-0 text-center text-white"><?= Html::encode(Yii::t('app', 'Copyright © Steppe West {year}.', ['year' => date('Y')])) ?></p>
     </div>
 </footer>

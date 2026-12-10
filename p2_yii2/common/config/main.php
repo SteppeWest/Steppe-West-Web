@@ -21,6 +21,19 @@ return [
 			'baseUrl' => '@web/assets',
 			//'appendTimestamp' => true, // useful while developing custom assets
 			'bundles' => [
+				// Route helper/core dependencies through the package's public CDN assets.
+				'p2m\internal\assets\P2BootstrapIconsCdnAsset' => [
+					'class' => \p2m\assets\BootstrapIconsCdnAsset::class,
+				],
+				'p2m\internal\assets\P2BootstrapCdnAsset' => [
+					'class' => \p2m\assets\BootstrapCdnAsset::class,
+				],
+				'p2m\internal\assets\P2BootstrapPluginCdnAsset' => [
+					'class' => \p2m\assets\BootstrapPluginCdnAsset::class,
+				],
+				'p2m\internal\assets\P2JqueryCdnAsset' => [
+					'class' => \p2m\assets\JqueryCdnAsset::class,
+				],
 				'yii\bootstrap5\BootstrapAsset' => [
 					'class' => \p2m\assets\BootstrapCdnAsset::class,
 				],
