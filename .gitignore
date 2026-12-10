@@ -17,6 +17,12 @@
 /p2_yii2/yii_test
 /p2_yii2/yii_test.bat
 
+# Yii's generated web files live in public_html instead; retain assets folders.
+/p2_yii2/backend/web/*
+!/p2_yii2/backend/web/assets/
+/p2_yii2/frontend/web/*
+!/p2_yii2/frontend/web/assets/
+
 # Mac DS_Store Files
 .DS_Store
 
