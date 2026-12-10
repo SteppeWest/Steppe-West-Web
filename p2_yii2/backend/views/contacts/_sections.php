@@ -62,7 +62,7 @@ $nameKinds = [
 				</div>
 				<?php $linkText = $e($row['display_value'] ?: $row['value']); ?>
 				<?= $url
-					? Html::a($linkText, $url, ['rel' => 'noopener noreferrer'])
+					? Html::a($linkText, $url, ['target' => '_blank', 'rel' => 'noopener noreferrer'])
 					: $linkText
 				?>
 				<?php if (!$row['is_active']): ?>

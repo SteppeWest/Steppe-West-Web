@@ -58,6 +58,11 @@ foreach ([1 => 'Outreach fixture', 2 => 'Staff fixture', 3 => 'Inactive fixture'
 }
 $db->createCommand()->insert('{{%cts_contact_category}}', ['contact_id' => 2, 'category_id' => 1])->execute();
 $db->createCommand()->insert('{{%cts_contact_name}}', ['contact_id' => 1, 'name' => 'Additional name fixture'])->execute();
+$db->createCommand()->insert('{{%cts_channel_type}}', ['id' => 1, 'code' => 'website', 'name' => 'Website', 'value_kind' => 'url'])->execute();
+$db->createCommand()->insert('{{%cts_contact_channel}}', [
+	'contact_id' => 1, 'channel_type_id' => 1, 'value' => 'https://example.test/channel',
+	'display_value' => 'Channel link fixture',
+])->execute();
 $db->createCommand()->insert('{{%cts_contact_note}}', ['contact_id' => 1, 'body' => 'Additional note fixture'])->execute();
 $db->createCommand()->insert('{{%contact_outreach}}', ['contact_id' => 1, 'lead_id' => 'SW00001',
 	'source_platform' => 'Facebook', 'source_index' => 1, 'legacy_check' => 0,
@@ -94,6 +99,13 @@ foreach (['view','edit'] as $action) {
 $html = getPage('view', ['id' => 2]);
 checkUi(!str_contains($html, 'id="outreach"') && str_contains($html, 'class="col-12 sw-contact-card"'), 'Contact without outreach must use full width without an outreach panel');
 $html = getPage('view', ['id' => 1]);
+$channelDom = new DOMDocument();
+@$channelDom->loadHTML($html);
+$channelLinks = (new DOMXPath($channelDom))->query('//a[@href="https://example.test/channel"]');
+checkUi($channelLinks->length === 1
+	&& $channelLinks[0]->getAttribute('target') === '_blank'
+	&& $channelLinks[0]->getAttribute('rel') === 'noopener noreferrer',
+	'Channel links must open separately with safe relationship attributes');
 $remainingStart = strpos($html, 'sw-remaining-details');
 checkUi(substr_count($html, 'Additional name fixture') === 1
 	&& strpos($html, 'Additional name fixture') > $remainingStart
