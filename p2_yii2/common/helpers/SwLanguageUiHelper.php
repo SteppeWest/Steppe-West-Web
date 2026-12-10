@@ -73,7 +73,7 @@ final class SwLanguageUiHelper
 	public static function buttonGroup(array $options = []): string
 	{
 		$languages = self::resolveLanguages($options['languages'] ?? null);
-		$currentLang = $options['currentLang'] ?? Yii::$app->language;
+		$currentLang = strtolower(explode('-', str_replace('_', '-', $options['currentLang'] ?? Yii::$app->language))[0]);
 
 		if (!$languages) {
 			return '';
@@ -117,7 +117,7 @@ final class SwLanguageUiHelper
 	public static function dropdownCollapse(array $options = []): string
 	{
 		$languages = self::resolveLanguages($options['languages'] ?? null);
-		$currentLang = $options['currentLang'] ?? Yii::$app->language;
+		$currentLang = strtolower(explode('-', str_replace('_', '-', $options['currentLang'] ?? Yii::$app->language))[0]);
 
 		if (!$languages) {
 			return '';
