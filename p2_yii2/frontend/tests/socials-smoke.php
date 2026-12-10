@@ -44,6 +44,12 @@ foreach ([Factory::ICON_ONLY, Factory::TEXT_ONLY, Factory::ICON_TEXT] as $type) 
 	$check(str_contains($html, 'bi-facebook') === ($type !== Factory::TEXT_ONLY), 'Icon mode failed');
 }
 $html = (string)frontend\helpers\SwSocials::b();
+$buttons = (string)frontend\helpers\SwSocials::b()->buttons();
+$check(str_contains($buttons, 'rounded-circle') && str_contains($buttons, 'btn-secondary'), 'Circular social buttons missing');
+$check(str_contains($buttons, 'justify-content-center gap-2'), 'Social button spacing/centering missing');
+$check(!str_contains($buttons, 'fs-1'), 'Oversized icon utility leaked into circular button mode');
+$plain = (string)frontend\helpers\SwSocials::b()->buttons()->buttons(false);
+$check(!str_contains($plain, 'rounded-circle'), 'Circular button mode could not be disabled');
 $check(str_contains($html, 'sw-social-group') && str_contains($html, 'sw-social-fixture'), 'Frontend factory failed');
 $view = $app->view;
 $home = $view->renderFile($root . '/frontend/views/site/index.php');

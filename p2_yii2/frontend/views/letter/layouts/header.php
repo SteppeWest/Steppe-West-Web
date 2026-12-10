@@ -1,47 +1,27 @@
 <?php
-/**
- * @frontend/modules/letter/layouts/header.php
- *
- * @author Pedro Plowman
- * @copyright Copyright (c) 2024 Steppe West
- * @link https://steppewest.com/
- * @license MIT
- */
-
-/** @var \yii\web\View $this */
-
-use yii\bootstrap5\Html;
-use yii\bootstrap5\Nav;
-use yii\bootstrap5\NavBar;
+use yii\helpers\Html;
 ?>
-<header>
-	<?php NavBar::begin([
-		'brandLabel' => Yii::$app->name,
-		'brandUrl' => Yii::$app->homeUrl,
-		'options' => [
-			'class' => 'navbar navbar-dark bg-dark navbar-expand-lg',
-		],
-	]); ?>
-	<div class="container">
-		<button aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarSupportedContent" data-bs-toggle="collapse" type="button">
-			<span class="navbar-toggler-icon"></span>
-		</button>
-		<div class="collapse navbar-collapse" id="navbarSupportedContent">
-			<?php echo Nav::widget([
-				'options' => ['class' => 'navbar-nav ms-auto mb-2 mb-lg-0'],
-				'items' => $this->params['langMenu'],
-				'activateItems' => true,
-				'encodeLabels' => false,
-			]); ?>
+<header class="sw-letter-header">
+	<nav class="navbar navbar-dark bg-dark navbar-expand-lg">
+		<div class="container">
+			<?= Html::a(Html::encode(Yii::$app->name), '/', ['class' => 'navbar-brand']) ?>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#letter-navigation"
+				aria-controls="letter-navigation" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="letter-navigation">
+				<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+					<?php foreach ($this->params['letterMenu'] as $item): ?>
+						<li class="nav-item"><?= Html::a($item['flag'] . Html::encode($item['label']), $item['url'], [
+							'class' => 'nav-link' . ($item['active'] ? ' active' : ''),
+							'aria-current' => $item['active'] ? 'page' : null, 'title' => $item['title'],
+						]) ?></li>
+					<?php endforeach ?>
+				</ul>
+			</div>
 		</div>
-	</div>
-	<?php NavBar::end(); ?>
-	<div class="my-5 text-center">
-		<div id="title">
-			<h1 class="fw-bolder mb-0 text-white fs-2"><?= $this->params['title'] ?></h1>
-			<?php if (!empty($this->params['subtitle'])): ?>
-				<h2 class="fw-bolder mb-0 text-white fs-3"><?= $this->params['subtitle'] ?></h2>
-			<?php endif; ?>
-		</div>
+	</nav>
+	<div id="title" class="text-center px-3">
+		<h1 class="fw-bolder mb-0 text-white fs-2"><?= Html::encode($this->params['letterTitle']) ?></h1>
 	</div>
 </header>

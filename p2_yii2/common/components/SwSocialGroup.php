@@ -26,6 +26,17 @@ class SwSocialGroup extends SwSocialShared
 	 */
 	protected array $items = [];
 	protected bool $inline = false;
+	protected bool $buttons = false;
+
+	/** Circular buttons with even spacing and natural wrapping. */
+	public function buttons(bool $buttons = true): static
+	{
+		$this->buttons = $buttons;
+		foreach ($this->items as $item) {
+			if ($item instanceof SwSocialObject) $item->buttons($buttons);
+		}
+		return $this;
+	}
 
 	public function __construct(array $items = [], int $type = SwSocialsFactory::ICON_ONLY)
 	{
@@ -58,6 +69,7 @@ class SwSocialGroup extends SwSocialShared
 			'class' => [
 				'sw-social',
 				'sw-social-group',
+				$this->buttons ? 'd-flex flex-wrap justify-content-center gap-2' : '',
 			],
 		]);
 	}

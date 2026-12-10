@@ -110,46 +110,37 @@ class SiteController extends SwBaseController
 		];
 	}
 
-	/**
-	 * Displays homepage.
-	 *
-	 * @return mixed
-	public function actionIndex(?string $slug = null, ?string $lc = null)
-	{
-		$languageService = new SwLanguageService();
-		$pageService = new SwPageService();
-
-		[$slug, $lc] = $this->normaliseSegments($slug, $lc);
-
-		$legacyRedirect = $languageService->resolveLegacyRedirect($slug, $lc);
-		if ($legacyRedirect !== null) {
-			return $this->redirect($legacyRedirect, 301);
-		}
-
-		$routeContext = $pageService->resolveRouteContext($slug, $lc);
-		if ($routeContext === null) {
-			throw new NotFoundHttpException('Page not found.');
-		}
-
-		return $this->render('index', [
-			'page' => $routeContext->page,
-			'translation' => $routeContext->translation,
-			'language' => $routeContext->language,
-			'faqs' => $routeContext->faqs,
-		]);
-	}
-	 */
-
-	/**
-	 * Displays homepage.
-	 *
-	 * @return mixed
-	 */
-	public function actionIndex()
-	{
-		$this->layout = 'main';
-		return $this->render('index');
-	}
+    /** Render the published letter through the normal frontend controller. */
+    public function actionIndex(?string $slug = null, ?string $lc = null)
+    {
+        $languages = new SwLanguageService();
+        $pages = new SwPageService();
+        if ($lc === null && $slug !== null) {
+            [$candidate] = $languages->resolveRequestedLanguage($slug);
+            if ($candidate !== null) {
+                $lc = $slug;
+                $slug = null;
+            }
+        }
+        [$language, $legacy] = $languages->resolveRequestedLanguage($lc);
+        $page = $slug === null ? $pages->findHomePage() : $pages->findActivePageBySlug($slug);
+        if ($page === null || $language === null ||
+            ($translation = $pages->findPageTranslation((int)$page->id, (int)$language->id)) === null) {
+            throw new \yii\web\NotFoundHttpException('Page not found.');
+        }
+        $canonicalPath = $pages->path($page, $lc === null ? null : $language->code);
+        if ($legacy || ($slug !== null && ($page->is_home || $slug !== $pages->primarySlug((int)$page->id)))) {
+            return $this->redirect($canonicalPath, 301);
+        }
+        Yii::$app->language = $language->html_lang ?: $language->code;
+        $this->layout = '@frontend/views/letter/layouts/main';
+        return $this->render('@frontend/views/letter/site/index', [
+            'page' => $page, 'translation' => $translation, 'language' => $language,
+            'languages' => $pages->languagesForPage((int)$page->id),
+            'faqs' => $pages->findFaqsForPage((int)$page->id, (int)$language->id),
+            'canonicalPath' => $canonicalPath,
+        ]);
+    }
 
 	/**
 	 * Displays contact page.
