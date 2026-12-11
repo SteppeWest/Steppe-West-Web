@@ -12,7 +12,13 @@ foreach ($lookups['categories'] as $category) {
 ?>
 <div class="sw-classification d-flex flex-wrap align-items-start gap-2 mb-3">
 	<?= Html::dropDownList('kind', $editor->contact->kind,
-		['unknown' => Yii::t('sw', 'Kind'), 'person' => Yii::t('sw', 'Person'), 'organisation' => Yii::t('sw', 'Organisation')],
+		[
+			'unknown' => Yii::t('sw', 'Kind'),
+			'person' => Yii::t('sw', 'Person'),
+			'business' => Yii::t('sw', 'Business'),
+			'organisation' => Yii::t('sw', 'Organisation')
+			'government' => Yii::t('sw', 'Government'),
+		],
 		['class' => 'form-select sw-kind', 'aria-label' => Yii::t('sw', 'Kind'), 'data-inline-field' => 'kind']) ?>
 	<div class="sw-category-picker" data-categories="<?= Html::encode(Json::encode($categories)) ?>"
 		data-selected="<?= Html::encode(Json::encode(array_map('strval', $editor->categories))) ?>">
