@@ -16,7 +16,7 @@ foreach ($lookups['categories'] as $category) {
 			'unknown' => Yii::t('sw', 'Kind'),
 			'person' => Yii::t('sw', 'Person'),
 			'business' => Yii::t('sw', 'Business'),
-			'organisation' => Yii::t('sw', 'Organisation')
+			'organisation' => Yii::t('sw', 'Organisation'),
 			'government' => Yii::t('sw', 'Government'),
 		],
 		['class' => 'form-select sw-kind', 'aria-label' => Yii::t('sw', 'Kind'), 'data-inline-field' => 'kind']) ?>
