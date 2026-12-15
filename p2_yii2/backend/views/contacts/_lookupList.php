@@ -12,8 +12,8 @@
 
 /** Shared validation-list row editor. */
 use yii\helpers\Html;
-use p2m\contacts\assets\SwContactsAsset;
 use p2m\contacts\components\LookupEditor;
+use backend\assets\SwContactsAsset;
 
 /** @var yii\db\ActiveRecord $model */
 SwContactsAsset::register($this);

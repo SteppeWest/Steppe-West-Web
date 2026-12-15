@@ -12,8 +12,8 @@
 
 /** Category validation list; copy with the rest of views/contacts. */
 use yii\helpers\Html;
-use p2m\contacts\assets\SwContactsAsset;
 use p2m\contacts\components\CategoryEditor;
+use backend\assets\SwContactsAsset;
 
 /** @var p2m\contacts\models\ContactsCategory $model */
 SwContactsAsset::register($this);

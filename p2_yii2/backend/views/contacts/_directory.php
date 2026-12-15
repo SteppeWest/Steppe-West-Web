@@ -3,8 +3,9 @@ use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\helpers\ArrayHelper;
 use p2m\helpers\BI;
+use backend\assets\SwContactsAsset;
 
-\backend\assets\SwContactsAsset::register($this);
+SwContactsAsset::register($this);
 $e = static fn ($v) => Html::encode((string)$v);
 $options = [
 	'perPage' => 25, 'perPageSelect' => [25, 50, 100],
