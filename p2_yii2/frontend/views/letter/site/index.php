@@ -42,7 +42,7 @@ foreach (['description' => 'meta_description', 'keywords' => 'meta_keywords'] as
 				<div class="accordion" id="letter-faq">
 					<div class="accordion-item">
 						<h3 class="accordion-header">
-                            <button class="accordion-button collapsed fs-5 fw-bold" type="button" data-bs-toggle="collapse"
+							<button class="accordion-button collapsed fs-5 fw-bold" type="button" data-bs-toggle="collapse"
 								data-bs-target="#letter-faq-content" aria-expanded="false" aria-controls="letter-faq-content">
 								<?= Html::encode(Yii::t('app', 'Frequently Asked Questions')) ?>
 							</button>

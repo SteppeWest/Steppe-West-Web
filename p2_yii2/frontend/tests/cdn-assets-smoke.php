@@ -10,24 +10,24 @@ $temp = sys_get_temp_dir() . '/sw-cdn-test-' . bin2hex(random_bytes(6));
 mkdir($temp, 0700);
 $config = require $root . '/common/config/main.php';
 $app = new yii\web\Application([
-    'id'=>'cdn-test', 'basePath'=>$root . '/frontend', 'runtimePath'=>$temp,
-    'aliases'=>['@common'=>$root . '/common','@p2m'=>$root . '/vendor/p2made/p2y2-things'],
-    'components'=>[
-        'request'=>['cookieValidationKey'=>'synthetic','scriptFile'=>__FILE__,'scriptUrl'=>'/index.php'],
-        'assetManager'=>['basePath'=>$temp,'baseUrl'=>'/assets','bundles'=>$config['components']['assetManager']['bundles']],
-    ],
+	'id'=>'cdn-test', 'basePath'=>$root . '/frontend', 'runtimePath'=>$temp,
+	'aliases'=>['@common'=>$root . '/common','@p2m'=>$root . '/vendor/p2made/p2y2-things'],
+	'components'=>[
+		'request'=>['cookieValidationKey'=>'synthetic','scriptFile'=>__FILE__,'scriptUrl'=>'/index.php'],
+		'assetManager'=>['basePath'=>$temp,'baseUrl'=>'/assets','bundles'=>$config['components']['assetManager']['bundles']],
+	],
 ]);
 $check = static function($ok,$why) { if (!$ok) throw new RuntimeException($why); };
 $types = [
-    'P2BootstrapIconsCdnAsset'=>p2m\assets\BootstrapIconsCdnAsset::class,
-    'P2BootstrapCdnAsset'=>p2m\assets\BootstrapCdnAsset::class,
-    'P2BootstrapPluginCdnAsset'=>p2m\assets\BootstrapPluginCdnAsset::class,
-    'P2JqueryCdnAsset'=>p2m\assets\JqueryCdnAsset::class,
+	'P2BootstrapIconsCdnAsset'=>p2m\assets\BootstrapIconsCdnAsset::class,
+	'P2BootstrapCdnAsset'=>p2m\assets\BootstrapCdnAsset::class,
+	'P2BootstrapPluginCdnAsset'=>p2m\assets\BootstrapPluginCdnAsset::class,
+	'P2JqueryCdnAsset'=>p2m\assets\JqueryCdnAsset::class,
 ];
 foreach($types as $internal=>$public) {
-    $bundle=$app->assetManager->getBundle('p2m\\internal\\assets\\'.$internal);
-    $check($bundle instanceof $public, 'Internal dependency not using public CDN asset: '.$internal);
-    $check($bundle->sourcePath===null && str_starts_with($bundle->baseUrl,'https://'), 'Unexpected local dependency: '.$internal);
+	$bundle=$app->assetManager->getBundle('p2m\\internal\\assets\\'.$internal);
+	$check($bundle instanceof $public, 'Internal dependency not using public CDN asset: '.$internal);
+	$check($bundle->sourcePath===null && str_starts_with($bundle->baseUrl,'https://'), 'Unexpected local dependency: '.$internal);
 }
 $icons=$app->assetManager->getBundle(p2m\assets\BootstrapIconsCdnAsset::class);
 $check(str_contains($icons->baseUrl,'bootstrap-icons@1.13.2/'), 'Installed Bootstrap Icons version not updated');
