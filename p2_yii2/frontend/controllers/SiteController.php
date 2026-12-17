@@ -146,6 +146,7 @@ class SiteController extends SwBaseController
 	 * Displays contact page.
 	 *
 	 * @return mixed
+	 */
 	public function actionContact()
 	{
 		$model = new ContactForm();
@@ -163,7 +164,6 @@ class SiteController extends SwBaseController
 			'model' => $model,
 		]);
 	}
-	 */
 
 	/**
 	 * Displays about page.
