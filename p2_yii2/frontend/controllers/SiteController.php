@@ -110,42 +110,43 @@ class SiteController extends SwBaseController
 		];
 	}
 
-    /** Render the published letter through the normal frontend controller. */
-    public function actionIndex(?string $slug = null, ?string $lc = null)
-    {
-        $languages = new SwLanguageService();
-        $pages = new SwPageService();
-        if ($lc === null && $slug !== null) {
-            [$candidate] = $languages->resolveRequestedLanguage($slug);
-            if ($candidate !== null) {
-                $lc = $slug;
-                $slug = null;
-            }
-        }
-        [$language, $legacy] = $languages->resolveRequestedLanguage($lc);
-        $page = $slug === null ? $pages->findHomePage() : $pages->findActivePageBySlug($slug);
-        if ($page === null || $language === null ||
-            ($translation = $pages->findPageTranslation((int)$page->id, (int)$language->id)) === null) {
-            throw new \yii\web\NotFoundHttpException('Page not found.');
-        }
-        $canonicalPath = $pages->path($page, $lc === null ? null : $language->code);
-        if ($legacy || ($slug !== null && ($page->is_home || $slug !== $pages->primarySlug((int)$page->id)))) {
-            return $this->redirect($canonicalPath, 301);
-        }
-        Yii::$app->language = $language->html_lang ?: $language->code;
-        $this->layout = '@frontend/views/letter/layouts/main';
-        return $this->render('@frontend/views/letter/site/index', [
-            'page' => $page, 'translation' => $translation, 'language' => $language,
-            'languages' => $pages->languagesForPage((int)$page->id),
-            'faqs' => $pages->findFaqsForPage((int)$page->id, (int)$language->id),
-            'canonicalPath' => $canonicalPath,
-        ]);
-    }
+	/** Render the published letter through the normal frontend controller. */
+	public function actionIndex(?string $slug = null, ?string $lc = null)
+	{
+		$languages = new SwLanguageService();
+		$pages = new SwPageService();
+		if ($lc === null && $slug !== null) {
+			[$candidate] = $languages->resolveRequestedLanguage($slug);
+			if ($candidate !== null) {
+				$lc = $slug;
+				$slug = null;
+			}
+		}
+		[$language, $legacy] = $languages->resolveRequestedLanguage($lc);
+		$page = $slug === null ? $pages->findHomePage() : $pages->findActivePageBySlug($slug);
+		if ($page === null || $language === null ||
+			($translation = $pages->findPageTranslation((int)$page->id, (int)$language->id)) === null) {
+			throw new \yii\web\NotFoundHttpException('Page not found.');
+		}
+		$canonicalPath = $pages->path($page, $lc === null ? null : $language->code);
+		if ($legacy || ($slug !== null && ($page->is_home || $slug !== $pages->primarySlug((int)$page->id)))) {
+			return $this->redirect($canonicalPath, 301);
+		}
+		Yii::$app->language = $language->html_lang ?: $language->code;
+		$this->layout = '@frontend/views/letter/layouts/main';
+		return $this->render('@frontend/views/letter/site/index', [
+			'page' => $page, 'translation' => $translation, 'language' => $language,
+			'languages' => $pages->languagesForPage((int)$page->id),
+			'faqs' => $pages->findFaqsForPage((int)$page->id, (int)$language->id),
+			'canonicalPath' => $canonicalPath,
+		]);
+	}
 
 	/**
 	 * Displays contact page.
 	 *
 	 * @return mixed
+	 */
 	public function actionContact()
 	{
 		$model = new ContactForm();
@@ -163,7 +164,6 @@ class SiteController extends SwBaseController
 			'model' => $model,
 		]);
 	}
-	 */
 
 	/**
 	 * Displays about page.
